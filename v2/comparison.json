@@ -1,0 +1,67 @@
+{
+  "previous_commit": "06072b522746f43d5b4b22f2a704ccbba623b169",
+  "test_images": 7178,
+  "previous_report": {
+    "angry": {
+      "precision": 0.5121477162293488,
+      "recall": 0.5501043841336117,
+      "f1-score": 0.5304479114242576,
+      "support": 958.0
+    },
+    "disgust": {
+      "precision": 0.42718446601941745,
+      "recall": 0.3963963963963964,
+      "f1-score": 0.411214953271028,
+      "support": 111.0
+    },
+    "fear": {
+      "precision": 0.43937232524964337,
+      "recall": 0.30078125,
+      "f1-score": 0.3571014492753623,
+      "support": 1024.0
+    },
+    "happy": {
+      "precision": 0.856637168141593,
+      "recall": 0.818489289740699,
+      "f1-score": 0.8371288555779763,
+      "support": 1774.0
+    },
+    "neutral": {
+      "precision": 0.5359116022099447,
+      "recall": 0.6293592862935928,
+      "f1-score": 0.5788884744498322,
+      "support": 1233.0
+    },
+    "sad": {
+      "precision": 0.4762611275964392,
+      "recall": 0.5148356054530874,
+      "f1-score": 0.49479768786127165,
+      "support": 1247.0
+    },
+    "surprise": {
+      "precision": 0.7201405152224825,
+      "recall": 0.740072202166065,
+      "f1-score": 0.7299703264094956,
+      "support": 831.0
+    },
+    "accuracy": 0.6079687935358038,
+    "macro avg": {
+      "precision": 0.5668078458098383,
+      "recall": 0.5642912020262074,
+      "f1-score": 0.5627928083241749,
+      "support": 7178.0
+    },
+    "weighted avg": {
+      "precision": 0.6075174122321254,
+      "recall": 0.6079687935358038,
+      "f1-score": 0.6048955112589529,
+      "support": 7178.0
+    }
+  },
+  "fixed": 826,
+  "regressed": 456,
+  "unchanged_correct": 3908,
+  "both_wrong": 1988,
+  "delta_accuracy_pp": 5.154639175257736,
+  "delta_macro_f1_pp": 5.941589321319429
+}

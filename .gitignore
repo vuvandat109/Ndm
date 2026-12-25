@@ -4,3 +4,6 @@ __pycache__/
 *.zip
 *.mp4
 .ipynb_checkpoints/
+v2/*.keras
+exp*.keras
+fine/*.keras

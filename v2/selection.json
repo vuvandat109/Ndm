@@ -1,0 +1,147 @@
+{
+  "best": {
+    "model": "val.keras",
+    "epoch": 23,
+    "flip": true,
+    "tta": "shift",
+    "views": 10,
+    "accuracy": 0.6493506493506493,
+    "macro": 0.6028282771423665,
+    "params": 617023,
+    "stage": "fine"
+  },
+  "experiments": [
+    {
+      "model": "val.keras",
+      "epoch": 31,
+      "flip": false,
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6293135435992578,
+      "macro": 0.5570151951507626,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 31,
+      "flip": true,
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6437847866419295,
+      "macro": 0.5696366776702324,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 31,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6478664192949907,
+      "macro": 0.5848713391019675,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 36,
+      "flip": false,
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6293135435992578,
+      "macro": 0.561841457118068,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 36,
+      "flip": true,
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6430426716141002,
+      "macro": 0.5808697230664722,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 36,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6460111317254175,
+      "macro": 0.5925876499374025,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": false,
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6371057513914656,
+      "macro": 0.5984176474784445,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": true,
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6467532467532467,
+      "macro": 0.6035758217668793,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6493506493506493,
+      "macro": 0.6028282771423665,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 4,
+      "flip": false,
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.624860853432282,
+      "macro": 0.5631647379947216,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 4,
+      "flip": true,
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6371057513914656,
+      "macro": 0.5757579119315501,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 4,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6452690166975881,
+      "macro": 0.587559911947437,
+      "params": 617023,
+      "stage": "fine"
+    }
+  ]
+}

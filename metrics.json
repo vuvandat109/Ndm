@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "classes": [
     "angry",
     "disgust",
@@ -10,184 +11,271 @@
   ],
   "report": {
     "angry": {
-      "precision": 0.5121477162293488,
-      "recall": 0.5501043841336117,
-      "f1-score": 0.5304479114242576,
+      "precision": 0.5873180873180873,
+      "recall": 0.5897703549060542,
+      "f1-score": 0.5885416666666666,
       "support": 958.0
     },
     "disgust": {
-      "precision": 0.42718446601941745,
+      "precision": 0.676923076923077,
       "recall": 0.3963963963963964,
-      "f1-score": 0.411214953271028,
+      "f1-score": 0.5,
       "support": 111.0
     },
     "fear": {
-      "precision": 0.43937232524964337,
-      "recall": 0.30078125,
-      "f1-score": 0.3571014492753623,
+      "precision": 0.5061043285238623,
+      "recall": 0.4453125,
+      "f1-score": 0.4737662337662338,
       "support": 1024.0
     },
     "happy": {
-      "precision": 0.856637168141593,
-      "recall": 0.818489289740699,
-      "f1-score": 0.8371288555779763,
+      "precision": 0.8572222222222222,
+      "recall": 0.8697857948139797,
+      "f1-score": 0.863458310016788,
       "support": 1774.0
     },
     "neutral": {
-      "precision": 0.5359116022099447,
-      "recall": 0.6293592862935928,
-      "f1-score": 0.5788884744498322,
+      "precision": 0.5776271186440678,
+      "recall": 0.6909975669099757,
+      "f1-score": 0.6292466765140325,
       "support": 1233.0
     },
     "sad": {
-      "precision": 0.4762611275964392,
-      "recall": 0.5148356054530874,
-      "f1-score": 0.49479768786127165,
+      "precision": 0.5547826086956522,
+      "recall": 0.5116279069767442,
+      "f1-score": 0.5323320817688778,
       "support": 1247.0
     },
     "surprise": {
-      "precision": 0.7201405152224825,
-      "recall": 0.740072202166065,
-      "f1-score": 0.7299703264094956,
+      "precision": 0.7709090909090909,
+      "recall": 0.7653429602888087,
+      "f1-score": 0.7681159420289855,
       "support": 831.0
     },
-    "accuracy": 0.6079687935358038,
+    "accuracy": 0.6595151852883812,
     "macro avg": {
-      "precision": 0.5668078458098383,
-      "recall": 0.5642912020262074,
-      "f1-score": 0.5627928083241749,
+      "precision": 0.6472695047480085,
+      "recall": 0.6098904971845656,
+      "f1-score": 0.6222087015373692,
       "support": 7178.0
     },
     "weighted avg": {
-      "precision": 0.6075174122321254,
-      "recall": 0.6079687935358038,
-      "f1-score": 0.6048955112589529,
+      "precision": 0.6577606364860568,
+      "recall": 0.6595151852883812,
+      "f1-score": 0.6567592906027796,
       "support": 7178.0
     }
   },
   "cm": [
     [
-      527,
-      21,
-      89,
-      39,
-      125,
-      138,
+      565,
+      9,
+      111,
+      36,
+      111,
+      107,
       19
     ],
     [
-      35,
-      44,
-      8,
-      4,
-      5,
-      13,
-      2
-    ],
-    [
-      145,
-      17,
-      308,
-      31,
-      140,
-      258,
-      125
-    ],
-    [
-      43,
-      5,
-      47,
-      1452,
-      111,
-      71,
-      45
-    ],
-    [
-      89,
-      1,
-      61,
-      71,
-      776,
-      208,
-      27
-    ],
-    [
-      157,
-      12,
-      103,
-      62,
-      250,
-      642,
-      21
-    ],
-    [
-      33,
-      3,
-      85,
       36,
-      41,
-      18,
-      615
+      44,
+      12,
+      3,
+      7,
+      9,
+      0
+    ],
+    [
+      113,
+      6,
+      456,
+      30,
+      134,
+      189,
+      96
+    ],
+    [
+      32,
+      1,
+      33,
+      1543,
+      89,
+      39,
+      37
+    ],
+    [
+      72,
+      0,
+      52,
+      83,
+      852,
+      154,
+      20
+    ],
+    [
+      129,
+      4,
+      144,
+      63,
+      252,
+      638,
+      17
+    ],
+    [
+      15,
+      1,
+      93,
+      42,
+      30,
+      14,
+      636
     ]
   ],
-  "correct": 4364,
+  "correct": 4734,
   "total": 7178,
   "experiments": [
     {
-      "model": "exp1.keras",
-      "epoch": 11,
+      "model": "val.keras",
+      "epoch": 31,
       "flip": false,
-      "accuracy": 0.5272727272727272,
-      "macro": 0.44081058364745607,
-      "params": 319239
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6293135435992578,
+      "macro": 0.5570151951507626,
+      "params": 617023,
+      "stage": "v2"
     },
     {
-      "model": "exp1.keras",
-      "epoch": 11,
+      "model": "val.keras",
+      "epoch": 31,
       "flip": true,
-      "accuracy": 0.536178107606679,
-      "macro": 0.4492281974022911,
-      "params": 319239
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6437847866419295,
+      "macro": 0.5696366776702324,
+      "params": 617023,
+      "stage": "v2"
     },
     {
-      "model": "exp2.keras",
-      "epoch": 24,
+      "model": "val.keras",
+      "epoch": 31,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6478664192949907,
+      "macro": 0.5848713391019675,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 36,
       "flip": false,
-      "accuracy": 0.5896103896103896,
-      "macro": 0.4947507968966883,
-      "params": 190311
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6293135435992578,
+      "macro": 0.561841457118068,
+      "params": 617023,
+      "stage": "v2"
     },
     {
-      "model": "exp2.keras",
-      "epoch": 24,
+      "model": "loss.keras",
+      "epoch": 36,
       "flip": true,
-      "accuracy": 0.5985157699443414,
-      "macro": 0.4925677241195697,
-      "params": 190311
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6430426716141002,
+      "macro": 0.5808697230664722,
+      "params": 617023,
+      "stage": "v2"
     },
     {
-      "model": "exp3.keras",
+      "model": "loss.keras",
+      "epoch": 36,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6460111317254175,
+      "macro": 0.5925876499374025,
+      "params": 617023,
+      "stage": "v2"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": false,
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.6371057513914656,
+      "macro": 0.5984176474784445,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": true,
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6467532467532467,
+      "macro": 0.6035758217668793,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "val.keras",
+      "epoch": 23,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6493506493506493,
+      "macro": 0.6028282771423665,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "loss.keras",
       "epoch": 4,
       "flip": false,
-      "accuracy": 0.597773654916512,
-      "macro": 0.5386721386771318,
-      "params": 190311
+      "tta": "plain",
+      "views": 1,
+      "accuracy": 0.624860853432282,
+      "macro": 0.5631647379947216,
+      "params": 617023,
+      "stage": "fine"
     },
     {
-      "model": "exp3.keras",
+      "model": "loss.keras",
       "epoch": 4,
       "flip": true,
-      "accuracy": 0.5996289424860853,
-      "macro": 0.5388797983032768,
-      "params": 190311
+      "tta": "flip",
+      "views": 2,
+      "accuracy": 0.6371057513914656,
+      "macro": 0.5757579119315501,
+      "params": 617023,
+      "stage": "fine"
+    },
+    {
+      "model": "loss.keras",
+      "epoch": 4,
+      "flip": true,
+      "tta": "shift",
+      "views": 10,
+      "accuracy": 0.6452690166975881,
+      "macro": 0.587559911947437,
+      "params": 617023,
+      "stage": "fine"
     }
   ],
   "best": {
-    "model": "exp3.keras",
-    "epoch": 4,
+    "model": "val.keras",
+    "epoch": 23,
     "flip": true,
-    "accuracy": 0.5996289424860853,
-    "macro": 0.5388797983032768,
-    "params": 190311
+    "tta": "shift",
+    "views": 10,
+    "accuracy": 0.6493506493506493,
+    "macro": 0.6028282771423665,
+    "params": 617023,
+    "stage": "fine"
   }
 }
