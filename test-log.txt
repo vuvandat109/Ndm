@@ -1,0 +1,14 @@
+PASS Trang chính
+PASS Không có mặt
+PASS Tệp sai định dạng
+PASS Thiếu tệp
+PASS Vượt dung lượng
+PASS Chặn truy cập biểu đồ khác
+PASS Ảnh ma trận
+PASS Số mẫu test
+PASS Tổng điểm Softmax
+PASS Thứ tự nhãn
+PASS Điểm web khớp dự đoán offline
+PASS Một mặt mẫu
+PASS Hai mặt mẫu ghép
+30 requests, server median / p95 ms: [39.35 48.1 ]

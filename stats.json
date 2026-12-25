@@ -1,0 +1,55 @@
+{
+  "raw": {
+    "test/angry": 958,
+    "test/disgust": 111,
+    "test/fear": 1024,
+    "test/happy": 1774,
+    "test/neutral": 1233,
+    "test/sad": 1247,
+    "test/surprise": 831,
+    "train/angry": 3995,
+    "train/disgust": 436,
+    "train/fear": 4097,
+    "train/happy": 7215,
+    "train/neutral": 4965,
+    "train/sad": 4830,
+    "train/surprise": 3171
+  },
+  "removed": 1767,
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "train": [
+    3411,
+    317,
+    3428,
+    6328,
+    4340,
+    4209,
+    2214
+  ],
+  "val": [
+    379,
+    35,
+    381,
+    703,
+    483,
+    468,
+    246
+  ],
+  "test": [
+    958,
+    111,
+    1024,
+    1774,
+    1233,
+    1247,
+    831
+  ]
+}
