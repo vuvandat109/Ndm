@@ -67,3 +67,5 @@ Thử nghiệm gốc dùng Python 3.12, TensorFlow CPU 2.22.1, Keras 3.16, OpenC
 ## Tham khảo
 
 Nguyễn Thanh Tuấn, Deep Learning cơ bản, bản 2, chương 5–9. [Goodfellow et al.](https://arxiv.org/abs/1307.0414), [Barsoum et al.](https://arxiv.org/abs/1608.01041), [Pham et al.](https://arxiv.org/abs/2105.03588). Bộ dò [OpenCV Haar Cascade](https://github.com/opencv/opencv/blob/4.x/data/haarcascades/haarcascade_frontalface_default.xml) lưu tại face.xml, giữ thông báo giấy phép ở đầu tệp và LICENSE-OpenCV.txt.
+
+[Slide thuyết trình](docs/Slide-FER2013.pdf) · [Kịch bản demo và câu hỏi phản biện](docs/Bao-ve.md)
