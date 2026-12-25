@@ -63,6 +63,19 @@ Mã đánh giá chọn giữa vòng có validation accuracy cao nhất và vòng
 
 Từ [FER2013 của msambare](https://www.kaggle.com/datasets/msambare/fer2013), chương trình giữ nguyên test và loại 1.767 ảnh trùng pixel khỏi train trước khi chia. Có 24.247 ảnh train, 2.695 validation và 7.178 test. Không có ảnh trùng pixel giữa các tập. Tập test chứa 7.092 ma trận pixel khác nhau. Giữ nguyên 86 bản lặp giúp so sánh cùng điều kiện với v1. Kiểm tra này không loại trừ ảnh gần giống hoặc cùng danh tính. Tập test này đã được dùng để báo cáo v1. Cần dữ liệu độc lập để xác nhận khả năng tổng quát hóa trên thiết bị mới.
 
+## Kiểm tra trọng số đã lưu mà không huấn luyện lại
+
+Nếu chỉ muốn xem kết quả có sẵn, mở **Kết quả test** trên web. Để tự kiểm tra bằng dữ liệu, dùng bản tải mới của kho, cài thư viện và đặt tệp `fer2013.zip` từ Kaggle cạnh `prepare.py`. Chạy trong thư mục Ndm với môi trường Python đã kích hoạt.
+
+```bash
+python prepare.py
+python verify_v2.py
+```
+
+Nếu đã có `data.npz` và `split.csv` từ bước chuẩn bị, chỉ chạy lệnh thứ hai. Chương trình kiểm tra cách chia dữ liệu, sau đó chạy `best.keras` với cấu hình đã chọn trong `metrics.json`. Kết quả dự kiến là **1.750/2.695** ảnh validation và **4.734/7.178** ảnh test đúng. Chương trình đối chiếu cả ma trận nhầm lẫn, nhãn dự đoán và điểm của bảy lớp trên từng ảnh test với `predictions.csv`.
+
+Lệnh kiểm tra không cập nhật trọng số hay chọn lại cấu hình. Nếu có sai khác, hãy kiểm tra phiên bản dữ liệu, mã nguồn và thư viện trước khi so sánh. Sai số số học nhỏ giữa CPU và GPU có thể làm thay đổi dự đoán khi hai lớp có điểm rất gần nhau.
+
 ## Tái lập kết quả
 
 Dùng bản sao mới để không ghi đè sản phẩm đã huấn luyện. Đặt fer2013.zip cạnh prepare.py hoặc để mã tự tải. Sau khi cài thư viện và kích hoạt môi trường ảo, chạy lần lượt
