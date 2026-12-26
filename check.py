@@ -1,5 +1,6 @@
 """Run from project directory after prepare.py with the matching model and metrics."""
 
+import base64
 import json, cv2, numpy as np, time
 from fastapi.testclient import TestClient
 from app import app, cascade, names
@@ -155,3 +156,57 @@ if r["version"] == 4:
         "Dự đoán theo lô khớp kết quả từng ảnh",
         np.allclose(actual, expected, atol=2e-5),
     )
+
+
+def webcam_test(frame):
+    """Check the fast detector separately from the expression request."""
+    files = {
+        "file": ("frame.jpg", cv2.imencode(".jpg", frame)[1].tobytes(), "image/jpeg")
+    }
+    boxes = c.post("/webcam/detect?sample=false", files=files).json()
+    if not boxes["boxes"]:
+        return False
+    run("Webcam chỉ dò mặt", boxes["batch"] is None)
+    detection = c.post("/webcam/detect", files=files).json()
+    batch = base64.b64decode(detection["batch"])
+    run(
+        "Mỗi mặt webcam có 48 × 48 điểm ảnh",
+        len(batch) == len(detection["boxes"]) * 48 * 48,
+    )
+    scores = c.post("/webcam/scores", files={"file": ("batch.bin", batch)}).json()[
+        "scores"
+    ]
+    crop = np.frombuffer(batch, dtype=np.uint8).reshape(-1, 48, 48)[0]
+    run(
+        "Webcam và ảnh cắt cho cùng điểm",
+        np.allclose(scores[0], req(crop, True).json()["faces"][0]["scores"], atol=2e-5),
+    )
+    for size in (0, 100, 13 * 48 * 48):
+        run(
+            "Chặn dữ liệu webcam sai kích thước",
+            c.post(
+                "/webcam/scores", files={"file": ("batch.bin", bytes(size))}
+            ).status_code
+            == 400,
+        )
+    empty = c.post(
+        "/webcam/detect",
+        files={"file": ("blank.jpg", cv2.imencode(".jpg", a)[1].tobytes())},
+    ).json()
+    run(
+        "Webcam không tự gán nhãn khi khung trống",
+        not empty["boxes"] and empty["batch"] is None,
+    )
+
+    return True
+
+
+# Reuse FER2013 examples, without assuming the two detectors accept the same photo.
+for image in x[:100]:
+    frame = cv2.copyMakeBorder(
+        cv2.resize(image, (180, 180)), 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=160
+    )
+    if webcam_test(frame):
+        break
+else:
+    raise AssertionError("Không tìm được khuôn mặt mẫu cho webcam")

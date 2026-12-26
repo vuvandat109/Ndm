@@ -740,7 +740,9 @@
         $("top").textContent = s
           ? labels[i] + " · " + pct(s[i])
           : result
-            ? "Chưa thấy khuôn mặt"
+            ? result.faces.length
+              ? "Đang phân tích…"
+              : "Chưa thấy khuôn mặt"
             : "Chờ hình ảnh";
         $("bars").innerHTML = labels
           .map(
@@ -781,15 +783,16 @@
         $("state").textContent = "Sẵn sàng nhận ảnh";
         bars();
       }
-      function draw() {
+      function draw(updatePanel = true) {
         if (!result) return;
         let c = $("view"),
           j = +$("which").value || 0;
-        c.width = result.width;
-        c.height = result.height;
+        if (c.width !== result.width) c.width = result.width;
+        if (c.height !== result.height) c.height = result.height;
         c.hidden = false;
         $("empty").hidden = true;
         let g = c.getContext("2d");
+        g.clearRect(0, 0, c.width, c.height);
         if (img) g.drawImage(img, 0, 0, c.width, c.height);
         result.faces.forEach(({ box: [x, y, w, h] }, i) => {
           g.strokeStyle = i === j ? "#38ffbf" : "white";
@@ -808,50 +811,182 @@
             g.fillText(i + 1, x + 4, y + Math.max(17, c.width / 36));
           }
         });
-        bars(result.faces[j]?.scores);
+        if (updatePanel) bars(result.faces[j]?.scores);
       }
-      $("which").onchange = draw;
-      async function run(blob, pic, n, live) {
-        if (n !== seq) return;
+      $("which").onchange = () => draw();
+      function selectFace(index) {
+        const faces = result.faces;
+        $("which").hidden = faces.length < 2;
+        if ($("which").length !== faces.length)
+          $("which").replaceChildren(
+            ...faces.map((_, i) => new Option("Mặt " + (i + 1), i)),
+          );
+        $("which").value = index >= 0 && index < faces.length ? index : 0;
+      }
+      async function post(url, blob, signal) {
         const f = new FormData();
         f.append("file", blob, "photo.jpg");
-        controller = new AbortController();
-        const r = await fetch(
-          "/predict?cropped=" + (!live && $("crop").checked),
-          { method: "POST", body: f, signal: controller.signal },
-        );
-        if (n !== seq) return;
+        const r = await fetch(url, { method: "POST", body: f, signal });
         if (!r.ok)
           throw Error(
             (await r.json().catch(() => ({}))).detail ||
               "Máy chủ không thể xử lý ảnh.",
           );
-        const v = await r.json();
+        return r.json();
+      }
+      async function run(blob, pic, n) {
+        controller = new AbortController();
+        const v = await post(
+          "/predict?cropped=" + $("crop").checked,
+          blob,
+          controller.signal,
+        );
         if (n !== seq) return;
         img = pic;
         result = v;
         $("stage").classList.remove("idle");
         $("busy").hidden = true;
-        const old = +$("which").value;
-        $("which").hidden = v.faces.length < 2;
-        if ($("which").length !== v.faces.length)
-          $("which").replaceChildren(
-            ...v.faces.map((_, i) => new Option("Mặt " + (i + 1), i)),
-          );
-        $("which").value = old < v.faces.length ? old : 0;
+        selectFace(+$("which").value);
         draw();
-        const t = performance.now();
         $("state").textContent =
           (v.faces.length
             ? v.faces.length + " khuôn mặt"
             : "Không thấy mặt. Hãy thử ảnh chính diện, đủ sáng") +
           " · " +
           v.ms +
-          " ms" +
-          (live && last
-            ? " · " + (1000 / (t - last)).toFixed(1) + " FPS (AI)"
-            : "");
-        last = t;
+          " ms";
+      }
+
+      function overlap([x, y, w, h], [a, b, u, v]) {
+        const area =
+          Math.max(0, Math.min(x + w, a + u) - Math.max(x, a)) *
+          Math.max(0, Math.min(y + h, b + v) - Math.max(y, b));
+        return area / (w * h + u * v - area);
+      }
+
+      // Keep each box's object across frames, even when detection order changes.
+      // A late score can only update the object sampled for that request.
+      function matchBoxes(previous, boxes) {
+        const free = new Set(boxes);
+        const faces = [];
+        for (const face of previous) {
+          let best,
+            score = 0.2;
+          for (const box of free) {
+            const iou = overlap(face.box, box);
+            if (iou > score) {
+              best = box;
+              score = iou;
+            }
+          }
+          if (best) {
+            face.box = best;
+            free.delete(best);
+            faces.push(face);
+          }
+        }
+        for (const box of free) faces.push({ box });
+        return faces;
+      }
+
+      async function watchCamera(video, n) {
+        controller = new AbortController();
+        const { signal } = controller;
+        const c = document.createElement("canvas");
+        const ctx = c.getContext("2d", { alpha: false });
+        let scoring = false,
+          lastSeen = 0,
+          fps = "";
+        async function classify(batch, targets) {
+          scoring = true;
+          try {
+            const bytes = Uint8Array.from(atob(batch), (ch) =>
+              ch.charCodeAt(0),
+            );
+            const v = await post("/webcam/scores", new Blob([bytes]), signal);
+            if (n !== seq || !result) return;
+            targets.forEach((face, i) => {
+              face.scores = v.scores[i];
+            });
+            const selected = result.faces[+$("which").value];
+            if (targets.includes(selected)) bars(selected.scores);
+            const now = performance.now();
+            if (last)
+              fps = " · " + (1000 / (now - last)).toFixed(1) + " FPS (AI)";
+            last = now;
+          } catch (e) {
+            fail(e, n);
+          } finally {
+            scoring = false;
+          }
+        }
+
+        // One detector and one classifier at most. Skip frames while busy.
+        while (n === seq) {
+          const start = performance.now();
+          if (
+            !document.hidden &&
+            video.readyState >= 2 &&
+            video.videoWidth &&
+            video.videoHeight
+          ) {
+            const scale = Math.min(
+              1,
+              480 / Math.max(video.videoWidth, video.videoHeight),
+            );
+            const w = Math.round(video.videoWidth * scale);
+            const h = Math.round(video.videoHeight * scale);
+            if (c.width !== w || c.height !== h) {
+              c.width = w;
+              c.height = h;
+            }
+            ctx.drawImage(video, 0, 0, w, h);
+            const frame = await new Promise((resolve) =>
+              c.toBlob(resolve, "image/jpeg", 0.86),
+            );
+            if (n !== seq) return;
+            if (!frame) throw Error("Không đọc được khung hình webcam.");
+            const v = await post(
+              "/webcam/detect?sample=" + !scoring,
+              frame,
+              signal,
+            );
+            if (n !== seq) return;
+            const now = performance.now();
+            // Tolerate a single brief missed detection, never rescore a missing face.
+            if (v.boxes.length || now - lastSeen > 160 || !result) {
+              const previous = result?.faces || [];
+              const selected = previous[+$("which").value];
+              const faces = matchBoxes(previous, v.boxes);
+              result = { width: w, height: h, faces };
+              selectFace(faces.indexOf(selected));
+              draw(!selected || !faces.includes(selected));
+              if (faces.length) {
+                lastSeen = now;
+                if (v.batch && !scoring) {
+                  const targets = v.boxes.map((box) =>
+                    faces.find((f) => f.box === box),
+                  );
+                  void classify(v.batch, targets);
+                }
+              } else {
+                last = 0;
+                fps = "";
+              }
+              $("state").textContent =
+                (faces.length
+                  ? faces.length + " khuôn mặt"
+                  : "Không thấy mặt. Hãy thử ảnh chính diện, đủ sáng") +
+                " · Dò " +
+                v.ms +
+                " ms" +
+                fps;
+            }
+          }
+          const wait =
+            (document.hidden ? 250 : 80) - (performance.now() - start);
+          if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+        }
       }
       function fail(e, n) {
         if (n !== seq) return;
@@ -880,7 +1015,7 @@
             pic.close();
             throw Error("Ảnh vượt 16 megapixel.");
           }
-          await run(b, pic, n, false);
+          await run(b, pic, n);
         } catch (e) {
           fail(e, n);
         }
@@ -936,40 +1071,7 @@
           $("state").textContent = "Đang phân tích…";
           s.getVideoTracks()[0].onended = () =>
             fail(Error("Webcam đã ngắt kết nối."), n);
-          // Sample only the newest frame. Never queue inference requests.
-          const c = document.createElement("canvas");
-          const ctx = c.getContext("2d", { alpha: false });
-          const interval = 200;
-          while (n === seq) {
-            const start = performance.now();
-            if (
-              !document.hidden &&
-              v.readyState >= 2 &&
-              v.videoWidth &&
-              v.videoHeight
-            ) {
-              const scale = Math.min(
-                1,
-                480 / Math.max(v.videoWidth, v.videoHeight),
-              );
-              const w = Math.round(v.videoWidth * scale);
-              const h = Math.round(v.videoHeight * scale);
-              if (c.width !== w || c.height !== h) {
-                c.width = w;
-                c.height = h;
-              }
-              ctx.drawImage(v, 0, 0, w, h);
-              const frame = await new Promise((resolve) =>
-                c.toBlob(resolve, "image/jpeg", 0.86),
-              );
-              if (n !== seq) return;
-              if (!frame) throw Error("Không đọc được khung hình webcam.");
-              await run(frame, null, n, true);
-            }
-            const remaining = interval - (performance.now() - start);
-            if (remaining > 0)
-              await new Promise((r) => setTimeout(r, remaining));
-          }
+          await watchCamera(v, n);
         } catch (e) {
           fail(e, n);
         }

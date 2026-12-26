@@ -33,6 +33,8 @@ Trên Linux dùng Python 3.12, tạo môi trường ảo rồi chạy pip instal
 
 * Chọn ảnh JPG, PNG, WebP tối đa 8 MB và 16 megapixel. Với ảnh chỉ chứa khuôn mặt cắt sát như FER2013, chọn ô tương ứng trước khi tải.
 * Với ảnh thông thường hoặc webcam, Haar Cascade phát hiện khuôn mặt chính diện. Nếu có nhiều mặt, chọn số khung để xem điểm. Cho phép camera khi trình duyệt hỏi. Webcam dùng localhost hoặc HTTPS.
+* Với webcam, khung xuất hiện ngay sau bước dò mặt. Trình duyệt lấy khung hình mới nhất khoảng mỗi 80 ms nếu máy xử lý kịp. Bộ dò dùng tăng tương phản cục bộ và một bộ dò dự phòng khi chưa thấy mặt, hiển thị tối đa 12 khuôn mặt. Độ trễ “Dò” chỉ tính thời gian xử lý ở máy chủ. FPS (AI) là tốc độ cập nhật điểm biểu cảm.
+* Hai yêu cầu dò mặt và phân loại chạy độc lập. Chỉ khi mô hình rảnh, máy chủ mới trả kèm các ảnh xám 48 × 48 để trình duyệt gửi lại theo lô. Mô hình V4 và cách tính điểm giữ nguyên. Khung theo vị trí có thể đổi thứ tự khi hai mặt đi ngang nhau. Ánh sáng yếu, góc nghiêng hoặc khuôn mặt quá nhỏ vẫn có thể khiến bộ dò bỏ sót.
 * Xem **Kết quả test** để đọc precision, recall, F1, ma trận nhầm lẫn và đường học. Điểm tổng hợp trên từng ảnh chưa được hiệu chuẩn. Không dùng nhãn để kết luận tâm lý con người.
 * Chỉ dùng ảnh đã được đồng ý. Máy chủ mặc định lắng nghe trên máy cá nhân, không lưu ảnh bằng mã nhận dạng. Không đưa API này lên Internet khi chưa bổ sung xác thực và giới hạn tài nguyên.
 
