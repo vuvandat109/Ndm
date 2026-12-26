@@ -1,29 +1,986 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FER Lab · Nhận dạng biểu cảm</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162b39;font:16px/1.5 Arial,sans-serif}main{max-width:1160px;margin:auto;padding:0 4% 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d8dfe6}strong{font-size:22px;letter-spacing:-.6px}strong i{color:#008575}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.4px;line-height:1.2;margin:32px 0 10px}h2{font-size:21px;margin:4px 0 16px}p{margin:4px 0 22px;color:#566976}button,select,.pick{font:600 14px Arial;cursor:pointer;border:1px solid #ccd8df;border-radius:9px;padding:12px 16px;color:inherit;background:white}button:hover,.pick:hover{border-color:#008575}.pick,.on{background:#006e61;color:white;border-color:#006e61}article,aside{background:white;border:1px solid #dde5eb;padding:22px;border-radius:16px}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.stage{border-radius:10px;background:#102632;display:grid;place-items:center;position:relative;min-height:310px;overflow:hidden;margin:16px 0;color:#bed8d6;text-align:center}.stage canvas{max-width:100%;max-height:440px;image-rendering:auto}#empty{padding:30px}small,footer{color:#5e717c;font-size:13px}footer{margin:20px 0}#top{font-size:29px;letter-spacing:-.6px;color:#006e61;font-weight:bold;margin-bottom:18px}.track{height:8px;border-radius:5px;background:#edf1f4;overflow:hidden;margin:5px 0 13px}.track div{height:100%;background:#8ba8b9}.track .win{background:#00a48c}#bars{font-size:14px}table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:10px 5px;border-bottom:1px solid #e2e8ef}th:first-child,td:first-child{text-align:left}#metrics img{width:100%}#metrics article{overflow:auto}#metrics h2{margin-top:20px} [hidden]{display:none!important}@media(max-width:780px){.grid{grid-template-columns:1fr}article,aside{padding:14px}.stage{min-height:240px}table{font-size:13px}}
-</style>
-<main><header><strong>FER <i>Lab</i></strong><nav><button id="demo" class="on">Nhận dạng</button> <button id="eval">Kết quả test</button></nav></header>
-<section id="lab"><h1>Nhận dạng biểu cảm khuôn mặt</h1><p>Chọn ảnh hoặc bật webcam để xem điểm dự đoán của CNN cho 7 biểu cảm.</p>
-<div class="grid"><article><div class="row"><div><label class="pick" for="upload">Chọn ảnh</label><input hidden type="file" id="upload" accept="image/jpeg,image/png,image/webp"> <button id="cam">Bật webcam</button></div><button id="clear">Xóa</button></div>
-<div class="stage"><div id="empty"><svg width="94" height="94" viewBox="0 0 100 100" stroke="#7ae8d1" fill="none" stroke-width="3" stroke-linecap="round"><path d="M10 33V10H33M67 10H90V33M90 67V90H67M33 90H10V67M34 37v7m32-7v7M31 60Q50 82 69 60"/></svg><br>Ảnh chính diện, đủ sáng<br><small style="color:#a3bdc8">JPG, PNG hoặc WebP · Tối đa 8 MB</small></div><canvas hidden id="view"></canvas></div>
-<label><input type="checkbox" id="crop"> Ảnh đã cắt sát một khuôn mặt</label><br><small id="state" role="status">Chưa có ảnh</small></article>
-<aside><div class="row"><h2>Dự đoán</h2><select id="which" hidden></select></div><div id="top">—</div><div id="bars"></div><small>Điểm dự đoán tổng hợp thể hiện mức mô hình ưu tiên từng nhãn. Điểm cao vẫn có thể đi kèm dự đoán sai.</small></aside></div></section>
-<section id="metrics" hidden><h1>Đánh giá trên FER2013</h1><p id="headline"></p><article><table id="scores"></table><h2>Ma trận nhầm lẫn</h2><img src="/chart/cm" alt="Ma trận nhầm lẫn"><h2>Huấn luyện bộ phân loại thử nghiệm (seed 42)</h2><img src="/chart/history" alt="Accuracy và loss"></article></section>
-<footer>Ảnh được xử lý trên máy chạy ứng dụng và không ghi vào ổ đĩa bởi mã nhận dạng. Chỉ dùng ảnh đã được đồng ý. Nhãn mô tả biểu cảm nhìn thấy, không xác định cảm xúc bên trong.</footer><video muted playsinline hidden id="video"></video></main>
-<script>
-const $=s=>document.getElementById(s), labels=['Tức giận','Ghê tởm','Sợ hãi','Vui vẻ','Trung tính','Buồn','Ngạc nhiên'],pct=x=>(100*x).toFixed(1)+'%';
-let stream=null,seq=0,result=null,img=null,last=0;
-function bars(s){let i=s?s.indexOf(Math.max(...s)):-1;$('top').textContent=s?labels[i]+' · '+pct(s[i]):'—';$('bars').innerHTML=labels.map((l,j)=>'<div class="row"><span>'+l+'</span><b>'+(s?pct(s[j]):'—')+'</b></div><div class="track"><div class="'+(j==i?'win':'')+'" style="width:'+(s?pct(s[j]):0)+'"></div></div>').join('')}
-function reset(){seq++;stream?.getTracks().forEach(t=>t.stop());stream=null;img=null;result=null;last=0;$('cam').textContent='Bật webcam';$('empty').hidden=false;$('view').hidden=true;$('which').hidden=true;$('upload').value='';$('state').textContent='Chưa có ảnh';bars()}
-function draw(){if(!result)return;let c=$('view'),j=+$('which').value||0;c.width=result.width;c.height=result.height;c.hidden=false;$('empty').hidden=true;let g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);result.faces.forEach(({box:[x,y,w,h]},i)=>{g.strokeStyle=i===j?'#38ffbf':'white';g.lineWidth=Math.max(2,c.width/250);g.strokeRect(x,y,w,h);if(c.width>120){g.font='bold '+Math.max(15,c.width/42)+'px Arial';g.fillStyle='#073440';g.fillRect(x,y,Math.max(26,c.width/24),Math.max(24,c.width/26));g.fillStyle='white';g.fillText(i+1,x+4,y+Math.max(17,c.width/36))}});bars(result.faces[j]?.scores)}
-$('which').onchange=draw;
-async function run(blob,pic,n,live){let f=new FormData();f.append('file',blob,'photo.jpg');let r=await fetch('/predict?cropped='+(!live&&$('crop').checked),{method:'POST',body:f}),v=await r.json();if(n!==seq)return;if(!r.ok)throw Error(v.detail);img=pic;result=v;let old=$('which').value;$('which').hidden=v.faces.length<2;$('which').innerHTML=v.faces.map((_,i)=>'<option value="'+i+'">Mặt '+(i+1)+'</option>').join('');$('which').value=+old<v.faces.length?+old:0;draw();let t=performance.now();$('state').textContent=(v.faces.length?v.faces.length+' khuôn mặt':'Không phát hiện khuôn mặt')+' · '+v.ms+' ms'+(live&&last?' · '+(1000/(t-last)).toFixed(1)+' FPS':'');last=t}
-function fail(e,n){if(n===seq){reset();$('state').textContent=e.message}}
-$('upload').onchange=async e=>{let b=e.target.files[0];if(!b)return;reset();let n=seq;try{if(b.size>8e6)throw Error('Ảnh vượt 8 MB');await run(b,await createImageBitmap(b),n,false)}catch(e){fail(e,n)}};
-$('crop').onchange=async()=>{if(img&&!stream){let n=++seq;let c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);try{await run(await new Promise(r=>c.toBlob(r)),img,n,false)}catch(e){fail(e,n)}}};
-$('cam').onclick=async()=>{let stop=!!stream;reset();if(stop)return;let n=seq;try{let s=await navigator.mediaDevices.getUserMedia({video:{width:640},audio:false});if(n!==seq){s.getTracks().forEach(t=>t.stop());return}stream=s;let v=$('video');v.srcObject=s;await v.play();$('cam').textContent='Tắt webcam';while(n===seq){let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);await run(await new Promise(r=>c.toBlob(r,'image/jpeg',.88)),c,n,true);await new Promise(r=>setTimeout(r,80))}}catch(e){fail(e,n)}};
-$('clear').onclick=reset;window.onpagehide=reset;
-function tab(m){if(m)reset();$('metrics').hidden=!m;$('lab').hidden=m;$('demo').classList.toggle('on',!m);$('eval').classList.toggle('on',m)}
-$('demo').onclick=()=>tab(false);$('eval').onclick=async()=>{tab(true);let a=await(await fetch('/metrics')).json(),r=a.report;$('headline').textContent='CNN v'+(a.version||1)+' · Accuracy '+(100*r.accuracy).toFixed(2)+'% · Macro F1 '+(100*r['macro avg']['f1-score']).toFixed(2)+'% · Đúng '+a.correct+'/'+a.total+' ảnh';$('scores').innerHTML='<tr><th>Biểu cảm</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số ảnh</th></tr>'+a.classes.map((k,i)=>'<tr><td>'+labels[i]+'</td>'+['precision','recall','f1-score'].map(t=>'<td>'+pct(r[k][t])+'</td>').join('')+'<td>'+r[k].support+'</td></tr>').join('')};reset()
-</script></html>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FER Lab · Dự đoán biểu cảm</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        --blue: #315be8;
+        --ink: #152445;
+        --muted: #596987;
+        --line: #e0e6f0;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f5f7fc;
+        font:
+          15px/1.5 Arial,
+          sans-serif;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap,
+      main {
+        width: min(1140px, 92%);
+        margin: auto;
+      }
+      .wrap,
+      .row,
+      nav,
+      button,
+      .brand,
+      .actions,
+      .status,
+      .meta,
+      label,
+      .bar,
+      .badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .wrap,
+      .row,
+      .bar {
+        justify-content: space-between;
+      }
+      .wrap {
+        height: 74px;
+      }
+      .brand {
+        font-size: 23px;
+        letter-spacing: -0.9px;
+        font-weight: 800;
+      }
+      .brand b {
+        color: var(--blue);
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .brand svg {
+        background: var(--blue);
+        width: 38px;
+        height: 38px;
+        color: white;
+        border-radius: 12px;
+        padding: 6px;
+      }
+      button,
+      select {
+        font: 600 14px Arial;
+        color: inherit;
+        cursor: pointer;
+        background: white;
+        border: 1px solid #d4dded;
+        border-radius: 10px;
+        padding: 12px 18px;
+        justify-content: center;
+      }
+      button:hover,
+      select:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      nav {
+        height: 100%;
+        gap: 26px;
+      }
+      nav button {
+        height: 100%;
+        color: var(--muted);
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        padding: 3px 5px 0;
+      }
+      nav .on {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      .badge {
+        color: #147457;
+        background: #eaf9f2;
+        border: 1px solid #c9efdf;
+        padding: 6px 12px;
+        border-radius: 24px;
+        font-size: 13px;
+        font-weight: bold;
+      }
+      .badge:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1bb984;
+      }
+      h1 {
+        text-wrap: balance;
+        font-size: clamp(27px, 3vw, 36px);
+        line-height: 1.2;
+        letter-spacing: -1.25px;
+        margin: 36px 0 8px;
+      }
+      p,
+      small,
+      footer,
+      .status {
+        color: var(--muted);
+      }
+      p {
+        margin: 0 0 26px;
+        font-size: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.48fr 1fr;
+        gap: 22px;
+      }
+      article,
+      aside,
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        box-shadow: 0 4px 16px #21376206;
+        padding: 24px;
+        min-width: 0;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.4px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h2 svg {
+        color: var(--blue);
+        width: 23px;
+        height: 23px;
+      }
+      .row {
+        min-height: 34px;
+      }
+      #clear {
+        padding: 7px;
+        color: var(--muted);
+        border: 0;
+      }
+      #clear:not(:disabled):hover {
+        color: #cc3855;
+      }
+      #clear svg {
+        width: 17px;
+        height: 17px;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        min-height: 340px;
+        position: relative;
+        margin: 18px 0;
+        border-radius: 15px;
+        background: #121e38;
+        overflow: hidden;
+      }
+      .stage.idle {
+        background:
+          radial-gradient(#cddbf9 0.8px, transparent 1px) 0 0/18px 18px,
+          #f5f8ff;
+        border: 1.5px dashed #a5bbf8;
+      }
+      .stage.over {
+        outline: 3px solid var(--blue);
+        background: #e3ecff;
+      }
+      #empty {
+        text-align: center;
+        width: 100%;
+        color: var(--ink);
+        font-size: 18px;
+        cursor: pointer;
+        padding: 25px 8px;
+        border: none;
+        background: transparent;
+        display: block;
+      }
+      #empty svg {
+        display: block;
+        margin: 0 auto 14px;
+        width: 164px;
+        height: 126px;
+      }
+      #empty small {
+        display: block;
+        font-weight: 400;
+        font-size: 14px;
+        margin-top: 9px;
+      }
+      canvas {
+        max-width: 100%;
+        max-height: 430px;
+      }
+      #busy {
+        position: absolute;
+        background: #12224ada;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 30px;
+        bottom: 15px;
+        font-size: 14px;
+      }
+      .actions button {
+        flex: 1;
+        min-height: 48px;
+      }
+      .primary,
+      #cam.active {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .primary:hover,
+      #cam.active:hover {
+        background: #2146c4;
+      }
+      label {
+        font-size: 14px;
+        margin: 18px 0;
+        cursor: pointer;
+        width: fit-content;
+      }
+      input {
+        accent-color: var(--blue);
+        width: 17px;
+        height: 17px;
+        margin: 0;
+      }
+      .status {
+        min-height: 34px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .status svg {
+        width: 17px;
+      }
+      .error {
+        color: #b43543;
+      }
+      #which {
+        padding: 7px;
+      }
+      #summary {
+        margin: 18px 0 21px;
+        background: #edf3ff;
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      #summary svg {
+        height: 44px;
+        width: 44px;
+        color: var(--blue);
+      }
+      #summary small {
+        font-size: 13px;
+      }
+      #top {
+        font-size: 21px;
+        font-weight: bold;
+        color: #244cd1;
+        letter-spacing: -0.5px;
+      }
+      #bars {
+        display: grid;
+        gap: 13px;
+      }
+      .bar {
+        font-size: 14px;
+      }
+      .bar svg {
+        height: 23px;
+        width: 23px;
+      }
+      .bar span {
+        flex: 1;
+      }
+      .bar b {
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        height: 7px;
+        margin: 5px 0 0 33px;
+        background: #edf0f6;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .track div {
+        height: 100%;
+        background: #98b1f8;
+        transition: width 0.2s;
+      }
+      .win {
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .win .track div {
+        background: var(--blue);
+      }
+      footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        font-size: 13px;
+        margin: 22px 0 32px;
+      }
+      footer svg {
+        height: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin: 20px 0;
+      }
+      .stat b {
+        display: block;
+        color: var(--blue);
+        font-size: 26px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: right;
+        width: 100%;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f3f6fc;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      #metrics h2 {
+        margin: 16px 0;
+      }
+      #metrics img {
+        width: 100%;
+        display: block;
+        max-width: 850px;
+        margin: auto;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          min-height: 265px;
+        }
+        article,
+        aside,
+        .stat {
+          padding: 16px;
+        }
+        .wrap {
+          height: auto;
+          flex-wrap: wrap;
+          padding-top: 14px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: center;
+          height: 48px;
+          gap: 18px;
+        }
+        h1 {
+          margin-top: 25px;
+        }
+        .stats {
+          grid-template-columns: 1fr;
+          gap: 7px;
+        }
+        .stat {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .stat b {
+          font-size: 19px;
+        }
+      }
+      @media (max-width: 490px) {
+        button {
+          font-size: 13px;
+          padding: 10px 5px;
+          gap: 6px;
+        }
+        .actions {
+          gap: 7px;
+        }
+        p {
+          font-size: 14px;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        #empty {
+          font-size: 16px;
+        }
+        #empty small {
+          font-size: 12px;
+        }
+        .stage {
+          min-height: 235px;
+        }
+        #summary {
+          padding: 12px;
+        }
+        #top {
+          font-size: 18px;
+        }
+        #empty svg {
+          width: 128px;
+          height: 105px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="scan" viewBox="0 0 24 24">
+          <path
+            d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M8 9v2m8-2v2m-8 3q4 5 8 0"
+          />
+        </symbol>
+        <symbol id="chart" viewBox="0 0 24 24">
+          <path d="M4 20V10m8 10V4m8 16v-7" />
+        </symbol>
+        <symbol id="picture" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="m4 18 5-5 3 3 5-6 4 4" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="14" height="14" rx="3" />
+          <path d="m16 10 6-4v12l-6-4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg><use href="#scan" /></svg><span>FER <b>Lab</b></span>
+        </div>
+        <nav>
+          <button id="demo" class="on">
+            <svg><use href="#scan" /></svg>Dự đoán</button
+          ><button id="eval">
+            <svg><use href="#chart" /></svg>Đánh giá mô hình
+          </button>
+        </nav>
+        <div class="badge">CNN v4</div>
+      </div>
+    </header>
+    <main>
+      <section id="lab">
+        <h1>Nhận dạng biểu cảm khuôn mặt</h1>
+        <p>Tải ảnh hoặc bật webcam để xem dự đoán cho 7 biểu cảm.</p>
+        <div class="grid">
+          <article>
+            <div class="row">
+              <h2>
+                <svg><use href="#picture" /></svg>Hình ảnh đầu vào
+              </h2>
+              <button id="clear">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 5v6m4-6v6"
+                  /></svg
+                >Xóa
+              </button>
+            </div>
+            <div class="stage idle" id="stage">
+              <button id="empty">
+                <svg viewBox="0 0 164 126" stroke="#315be8" stroke-width="3">
+                  <g transform="rotate(-13 70 64)">
+                    <rect
+                      x="23"
+                      y="19"
+                      width="88"
+                      height="89"
+                      rx="16"
+                      fill="#c9dcff"
+                      stroke="#9dbbf9"
+                    />
+                    <path d="m25 82 25-24 25 24" stroke="#95b6fa" />
+                  </g>
+                  <g transform="rotate(8 92 63)">
+                    <rect
+                      x="49"
+                      y="13"
+                      width="87"
+                      height="99"
+                      rx="15"
+                      fill="#fff"
+                    />
+                    <rect
+                      x="57"
+                      y="21"
+                      width="71"
+                      height="73"
+                      rx="10"
+                      fill="#e1ebff"
+                      stroke="none"
+                    />
+                    <circle
+                      cx="92"
+                      cy="57"
+                      r="26"
+                      fill="#ffda78"
+                      stroke="#ffbd43"
+                    />
+                    <path
+                      d="M82 50v5m20-5v5M81 63q11 15 22 0"
+                      stroke="#483629"
+                      stroke-width="4"
+                    />
+                    <path d="M84 102h16" stroke="#abc4ff" />
+                  </g>
+                  <path
+                    d="M38 4q1 13 12 14-11 2-12 14-2-12-13-14Q36 17 38 4"
+                    fill="#7198ff"
+                    stroke="none"
+                  />
+                  <path
+                    d="M148 77v14m-7-7h14M15 49v8m-4-4h8"
+                    stroke="#779afb"
+                  />
+                </svg>
+                Kéo thả ảnh vào đây<small
+                  >JPG, PNG, WebP · Tối đa 8 MB và 16 MP</small
+                >
+              </button>
+              <canvas
+                id="view"
+                hidden
+                aria-label="Ảnh và các khuôn mặt được phát hiện"
+              ></canvas
+              ><span id="busy" hidden>Đang phân tích…</span>
+            </div>
+            <div class="actions">
+              <button class="primary" id="pick">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 16V3M7 8l5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"
+                  /></svg
+                >Tải ảnh lên
+              </button>
+              <input
+                hidden
+                type="file"
+                id="upload"
+                accept="image/jpeg,image/png,image/webp"
+              /><button id="cam">
+                <svg><use href="#camera" /></svg
+                ><span id="camText">Bật webcam</span>
+              </button>
+            </div>
+            <label
+              ><input id="crop" type="checkbox" />Ảnh đã cắt sát một khuôn
+              mặt</label
+            >
+            <div class="status">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" /></svg
+              ><span id="state" role="status"></span>
+            </div>
+          </article>
+          <aside>
+            <div class="row">
+              <h2>
+                <svg><use href="#chart" /></svg>Kết quả dự đoán
+              </h2>
+              <select id="which" hidden aria-label="Chọn khuôn mặt"></select>
+            </div>
+            <div id="summary">
+              <div id="face"></div>
+              <div>
+                <small>Biểu cảm có điểm cao nhất</small>
+                <div id="top"></div>
+              </div>
+            </div>
+            <div id="bars"></div>
+            <small style="display: block; margin-top: 20px"
+              >Điểm càng cao, mô hình càng ưu tiên nhãn đó. Đây không phải độ
+              chính xác của mô hình.</small
+            >
+          </aside>
+        </div>
+      </section>
+      <section id="metrics" hidden>
+        <h1>Đánh giá trên FER2013</h1>
+        <p id="headline">Đang tải kết quả…</p>
+        <div id="stats" class="stats"></div>
+        <article id="details" hidden>
+          <div class="scroll"><table id="scores"></table></div>
+          <h2>Ma trận nhầm lẫn</h2>
+          <img loading="lazy" src="/chart/cm" alt="Ma trận nhầm lẫn" />
+          <h2>Huấn luyện bộ phân loại (seed 42)</h2>
+          <img loading="lazy" src="/chart/history" alt="Accuracy và loss" />
+        </article>
+      </section>
+      <footer>
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6" /></svg
+        >Chỉ dùng hình ảnh đã có sự đồng ý. Kết quả mô tả biểu cảm nhìn thấy và
+        có thể sai. Không dùng để kết luận trạng thái tâm lý.
+      </footer>
+      <video muted playsinline hidden id="video"></video>
+    </main>
+    <script>
+      const $ = (s) => document.getElementById(s),
+        labels = [
+          "Tức giận",
+          "Ghê tởm",
+          "Sợ hãi",
+          "Vui vẻ",
+          "Trung tính",
+          "Buồn",
+          "Ngạc nhiên",
+        ],
+        pct = (x, d = 1) => (100 * x).toFixed(d).replace(".", ",") + "%";
+      const mouths = [
+        "M6 7l4 2m4 0 4-2M8 16q4-4 8 0",
+        "M6 9l3-2m6 0 3 2M8 16q1-4 4-1t4-1",
+        "M6 7l3-2m6 0 3 2M9 17q3-8 6 0Z",
+        "M7 14q5 7 10 0",
+        "M8 15h8",
+        "M7 17q5-6 10 0",
+        "M10 15a2 3 0 1 0 4 0a2 3 0 1 0-4 0",
+      ];
+      function icon(i) {
+        return (
+          '<svg viewBox="0 0 24 24" stroke="#443746" stroke-width="1.6"><circle cx="12" cy="12" r="11" stroke="none" fill="' +
+          [
+            "#ff9e93",
+            "#b3e2a7",
+            "#c4b2fa",
+            "#ffda73",
+            "#dbdfea",
+            "#9ed4ff",
+            "#ffbc87",
+          ][i] +
+          '"/><path d="M8 10v1m8-1v1' +
+          mouths[i] +
+          '"/></svg>'
+        );
+      }
+      let stream,
+        seq = 0,
+        result,
+        img,
+        last,
+        source,
+        controller;
+      function bars(s) {
+        const i = s ? s.indexOf(Math.max(...s)) : -1;
+        $("face").innerHTML = s ? icon(i) : '<svg><use href="#scan"/></svg>';
+        $("top").textContent = s
+          ? labels[i] + " · " + pct(s[i])
+          : result
+            ? "Chưa thấy khuôn mặt"
+            : "Chờ hình ảnh";
+        $("bars").innerHTML = labels
+          .map(
+            (l, j) =>
+              '<div class="' +
+              (i === j ? "win" : "") +
+              '"><div class="bar">' +
+              icon(j) +
+              "<span>" +
+              l +
+              "</span><b>" +
+              (s ? pct(s[j]) : "—") +
+              '</b></div><div class="track"><div style="width:' +
+              (s ? 100 * s[j] : 0) +
+              '%"></div></div></div>',
+          )
+          .join("");
+      }
+      function reset() {
+        seq++;
+        controller?.abort();
+        stream?.getTracks().forEach((t) => t.stop());
+        $("video").srcObject = null;
+        img?.close?.();
+        stream = img = result = source = null;
+        last = 0;
+        $("camText").textContent = "Bật webcam";
+        $("cam").classList.remove("active");
+        $("crop").disabled = false;
+        $("stage").className = "stage idle";
+        $("empty").hidden = false;
+        $("clear").disabled = true;
+        $("which").replaceChildren();
+        $("view").hidden = $("which").hidden = $("busy").hidden = true;
+        $("upload").value = "";
+        $("state").className = "";
+        $("state").textContent = "Sẵn sàng nhận ảnh";
+        bars();
+      }
+      function draw() {
+        if (!result) return;
+        let c = $("view"),
+          j = +$("which").value || 0;
+        c.width = result.width;
+        c.height = result.height;
+        c.hidden = false;
+        $("empty").hidden = true;
+        let g = c.getContext("2d");
+        g.drawImage(img, 0, 0, c.width, c.height);
+        result.faces.forEach(({ box: [x, y, w, h] }, i) => {
+          g.strokeStyle = i === j ? "#38ffbf" : "white";
+          g.lineWidth = Math.max(2, c.width / 250);
+          g.strokeRect(x, y, w, h);
+          if (c.width > 120) {
+            g.font = "bold " + Math.max(15, c.width / 42) + "px Arial";
+            g.fillStyle = "#073440";
+            g.fillRect(
+              x,
+              y,
+              Math.max(26, c.width / 24),
+              Math.max(24, c.width / 26),
+            );
+            g.fillStyle = "white";
+            g.fillText(i + 1, x + 4, y + Math.max(17, c.width / 36));
+          }
+        });
+        bars(result.faces[j]?.scores);
+      }
+      $("which").onchange = draw;
+      async function run(blob, pic, n, live) {
+        if (n !== seq) return;
+        const f = new FormData();
+        f.append("file", blob, "photo.jpg");
+        controller = new AbortController();
+        const r = await fetch(
+          "/predict?cropped=" + (!live && $("crop").checked),
+          { method: "POST", body: f, signal: controller.signal },
+        );
+        if (n !== seq) return;
+        if (!r.ok)
+          throw Error(
+            (await r.json().catch(() => ({}))).detail ||
+              "Máy chủ không thể xử lý ảnh.",
+          );
+        const v = await r.json();
+        if (n !== seq) return;
+        img = pic;
+        result = v;
+        $("stage").classList.remove("idle");
+        $("busy").hidden = true;
+        const old = +$("which").value;
+        $("which").hidden = v.faces.length < 2;
+        if ($("which").length !== v.faces.length)
+          $("which").replaceChildren(
+            ...v.faces.map((_, i) => new Option("Mặt " + (i + 1), i)),
+          );
+        $("which").value = old < v.faces.length ? old : 0;
+        draw();
+        const t = performance.now();
+        $("state").textContent =
+          (v.faces.length
+            ? v.faces.length + " khuôn mặt"
+            : "Không thấy mặt. Hãy thử ảnh chính diện, đủ sáng") +
+          " · " +
+          v.ms +
+          " ms" +
+          (live && last ? " · " + (1000 / (t - last)).toFixed(1) + " FPS" : "");
+        last = t;
+      }
+      function fail(e, n) {
+        if (n !== seq) return;
+        reset();
+        $("state").className = "error";
+        $("state").textContent = e.message;
+      }
+      async function upload(b) {
+        if (!b) return;
+        reset();
+        let n = seq;
+        source = b;
+        $("clear").disabled = false;
+        $("busy").hidden = false;
+        $("state").textContent = "Đang phân tích ảnh…";
+        try {
+          if (b.size > 8e6) throw Error("Ảnh vượt 8 MB. Hãy chọn ảnh nhỏ hơn.");
+          const pic = await createImageBitmap(b).catch(() => {
+            throw Error("Không đọc được ảnh. Hãy chọn JPG, PNG hoặc WebP.");
+          });
+          if (n !== seq) {
+            pic.close();
+            return;
+          }
+          if (pic.width * pic.height > 16000000) {
+            pic.close();
+            throw Error("Ảnh vượt 16 megapixel.");
+          }
+          await run(b, pic, n, false);
+        } catch (e) {
+          fail(e, n);
+        }
+      }
+      $("pick").onclick = $("empty").onclick = () => $("upload").click();
+      $("upload").onchange = (e) => upload(e.target.files[0]);
+      $("crop").onchange = () => {
+        if (source) upload(source);
+      };
+      const stage = $("stage");
+      stage.ondragover = (e) => {
+        e.preventDefault();
+        stage.classList.add("over");
+      };
+      stage.ondragleave = () => stage.classList.remove("over");
+      stage.ondrop = (e) => {
+        e.preventDefault();
+        stage.classList.remove("over");
+        upload(e.dataTransfer.files[0]);
+      };
+      $("cam").onclick = async () => {
+        const stop = $("cam").classList.contains("active");
+        reset();
+        if (stop) return;
+        let n = seq;
+        $("camText").textContent = "Tắt webcam";
+        $("cam").classList.add("active");
+        $("crop").disabled = true;
+        $("clear").disabled = false;
+        $("state").textContent = "Đang mở webcam…";
+        try {
+          if (!navigator.mediaDevices?.getUserMedia)
+            throw Error("Webcam cần HTTPS hoặc localhost.");
+          const s = await navigator.mediaDevices
+            .getUserMedia({ video: { width: 640 }, audio: false })
+            .catch(() => {
+              throw Error(
+                "Không mở được webcam. Hãy kiểm tra thiết bị và quyền camera.",
+              );
+            });
+          if (n !== seq) {
+            s.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          stream = s;
+          let v = $("video");
+          v.srcObject = s;
+          await v.play();
+          s.getVideoTracks()[0].onended = () =>
+            fail(Error("Webcam đã ngắt kết nối."), n);
+          while (n === seq) {
+            const c = document.createElement("canvas");
+            c.width = v.videoWidth;
+            c.height = v.videoHeight;
+            c.getContext("2d").drawImage(v, 0, 0);
+            await run(
+              await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88)),
+              c,
+              n,
+              true,
+            );
+            await new Promise((r) => setTimeout(r, 80));
+          }
+        } catch (e) {
+          fail(e, n);
+        }
+      };
+      $("clear").onclick = reset;
+      window.onpagehide = reset;
+      function tab(m) {
+        if (m) reset();
+        $("metrics").hidden = !m;
+        $("lab").hidden = m;
+        $("demo").classList.toggle("on", !m);
+        $("eval").classList.toggle("on", m);
+      }
+      $("demo").onclick = () => tab(false);
+      $("eval").onclick = async () => {
+        tab(true);
+        try {
+          const a = await (await fetch("/metrics")).json(),
+            r = a.report;
+          $("headline").textContent =
+            "CNN v" +
+            a.version +
+            " · Kết quả trên ảnh đã cắt sẵn khuôn mặt. Độ chính xác khi dùng webcam có thể khác.";
+          $("stats").innerHTML = [
+            ["Accuracy", pct(r.accuracy, 2)],
+            ["Macro F1", pct(r["macro avg"]["f1-score"], 2)],
+            ["Dự đoán đúng", a.correct + " / " + a.total],
+          ]
+            .map(
+              ([k, v]) => '<div class="stat">' + k + "<b>" + v + "</b></div>",
+            )
+            .join("");
+          $("scores").innerHTML =
+            "<tr><th>Biểu cảm</th><th>Precision</th><th>Recall</th><th>F1</th><th>Số ảnh</th></tr>" +
+            a.classes
+              .map(
+                (k, i) =>
+                  "<tr><td>" +
+                  labels[i] +
+                  "</td>" +
+                  ["precision", "recall", "f1-score"]
+                    .map((t) => "<td>" + pct(r[k][t], 2) + "</td>")
+                    .join("") +
+                  "<td>" +
+                  r[k].support +
+                  "</td></tr>",
+              )
+              .join("");
+          $("details").hidden = false;
+        } catch {
+          $("headline").textContent =
+            "Không tải được kết quả. Vui lòng thử lại.";
+        }
+      };
+      reset();
+    </script>
+  </body>
+</html>
