@@ -238,6 +238,21 @@
         font-size: 14px;
         margin-top: 9px;
       }
+      /* The native video keeps playing while the transparent overlay waits for AI. */
+      #video:not([hidden]) + #view {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      #video {
+        width: 100%;
+        object-fit: contain;
+      }
+      #video,
       canvas {
         max-width: 100%;
         max-height: 430px;
@@ -596,6 +611,7 @@
                   >JPG, PNG, WebP · Tối đa 8 MB và 16 MP</small
                 >
               </button>
+              <video muted playsinline hidden id="video"></video>
               <canvas
                 id="view"
                 hidden
@@ -672,7 +688,6 @@
         >Chỉ dùng hình ảnh đã có sự đồng ý. Kết quả mô tả biểu cảm nhìn thấy và
         có thể sai. Không dùng để kết luận trạng thái tâm lý.
       </footer>
-      <video muted playsinline hidden id="video"></video>
     </main>
     <script>
       const $ = (s) => document.getElementById(s),
@@ -748,6 +763,7 @@
         seq++;
         controller?.abort();
         stream?.getTracks().forEach((t) => t.stop());
+        $("video").hidden = true;
         $("video").srcObject = null;
         img?.close?.();
         stream = img = result = source = null;
@@ -774,7 +790,7 @@
         c.hidden = false;
         $("empty").hidden = true;
         let g = c.getContext("2d");
-        g.drawImage(img, 0, 0, c.width, c.height);
+        if (img) g.drawImage(img, 0, 0, c.width, c.height);
         result.faces.forEach(({ box: [x, y, w, h] }, i) => {
           g.strokeStyle = i === j ? "#38ffbf" : "white";
           g.lineWidth = Math.max(2, c.width / 250);
@@ -832,7 +848,9 @@
           " · " +
           v.ms +
           " ms" +
-          (live && last ? " · " + (1000 / (t - last)).toFixed(1) + " FPS" : "");
+          (live && last
+            ? " · " + (1000 / (t - last)).toFixed(1) + " FPS (AI)"
+            : "");
         last = t;
       }
       function fail(e, n) {
@@ -911,20 +929,46 @@
           let v = $("video");
           v.srcObject = s;
           await v.play();
+          if (n !== seq) return;
+          v.hidden = false;
+          $("empty").hidden = true;
+          stage.classList.remove("idle");
+          $("state").textContent = "Đang phân tích…";
           s.getVideoTracks()[0].onended = () =>
             fail(Error("Webcam đã ngắt kết nối."), n);
+          // Sample only the newest frame. Never queue inference requests.
+          const c = document.createElement("canvas");
+          const ctx = c.getContext("2d", { alpha: false });
+          const interval = 200;
           while (n === seq) {
-            const c = document.createElement("canvas");
-            c.width = v.videoWidth;
-            c.height = v.videoHeight;
-            c.getContext("2d").drawImage(v, 0, 0);
-            await run(
-              await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88)),
-              c,
-              n,
-              true,
-            );
-            await new Promise((r) => setTimeout(r, 80));
+            const start = performance.now();
+            if (
+              !document.hidden &&
+              v.readyState >= 2 &&
+              v.videoWidth &&
+              v.videoHeight
+            ) {
+              const scale = Math.min(
+                1,
+                480 / Math.max(v.videoWidth, v.videoHeight),
+              );
+              const w = Math.round(v.videoWidth * scale);
+              const h = Math.round(v.videoHeight * scale);
+              if (c.width !== w || c.height !== h) {
+                c.width = w;
+                c.height = h;
+              }
+              ctx.drawImage(v, 0, 0, w, h);
+              const frame = await new Promise((resolve) =>
+                c.toBlob(resolve, "image/jpeg", 0.86),
+              );
+              if (n !== seq) return;
+              if (!frame) throw Error("Không đọc được khung hình webcam.");
+              await run(frame, null, n, true);
+            }
+            const remaining = interval - (performance.now() - start);
+            if (remaining > 0)
+              await new Promise((r) => setTimeout(r, remaining));
           }
         } catch (e) {
           fail(e, n);
