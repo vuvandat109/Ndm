@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "classes": [
     "angry",
     "disgust",
@@ -9,373 +9,3130 @@
     "sad",
     "surprise"
   ],
-  "correct": 4765,
+  "correct": 5113,
   "total": 7178,
   "report": {
     "angry": {
-      "precision": 0.5942327497425335,
-      "recall": 0.6022964509394572,
-      "f1-score": 0.5982374287195438,
+      "precision": 0.6377708978328174,
+      "recall": 0.6450939457202505,
+      "f1-score": 0.6414115204981837,
       "support": 958.0
     },
     "disgust": {
-      "precision": 0.7377049180327869,
-      "recall": 0.40540540540540543,
-      "f1-score": 0.5232558139534884,
+      "precision": 0.75,
+      "recall": 0.5675675675675675,
+      "f1-score": 0.6461538461538462,
       "support": 111.0
     },
     "fear": {
-      "precision": 0.5132530120481927,
-      "recall": 0.416015625,
-      "f1-score": 0.459546925566343,
+      "precision": 0.565483476132191,
+      "recall": 0.451171875,
+      "f1-score": 0.5019011406844106,
       "support": 1024.0
     },
     "happy": {
-      "precision": 0.8574573472757292,
-      "recall": 0.8782412626832018,
-      "f1-score": 0.8677248677248677,
+      "precision": 0.8921787709497206,
+      "recall": 0.9002254791431793,
+      "f1-score": 0.8961840628507295,
       "support": 1774.0
     },
     "neutral": {
-      "precision": 0.5863730213351687,
-      "recall": 0.6909975669099757,
-      "f1-score": 0.6344005956813105,
+      "precision": 0.6699029126213593,
+      "recall": 0.7274939172749392,
+      "f1-score": 0.69751166407465,
       "support": 1233.0
     },
     "sad": {
-      "precision": 0.5456790123456791,
-      "recall": 0.5316760224538893,
-      "f1-score": 0.5385865150284321,
+      "precision": 0.5983727810650887,
+      "recall": 0.648757016840417,
+      "f1-score": 0.6225471335128896,
       "support": 1247.0
     },
     "surprise": {
-      "precision": 0.7749699157641395,
-      "recall": 0.7749699157641395,
-      "f1-score": 0.7749699157641395,
+      "precision": 0.8065296251511487,
+      "recall": 0.802647412755716,
+      "f1-score": 0.804583835946924,
       "support": 831.0
     },
-    "accuracy": 0.6638339370298133,
+    "accuracy": 0.7123154081916968,
     "macro avg": {
-      "precision": 0.6585242823634614,
-      "recall": 0.6142288927365813,
-      "f1-score": 0.628103151776875,
+      "precision": 0.7028912091074752,
+      "recall": 0.677565316328867,
+      "f1-score": 0.6871847433888049,
       "support": 7178.0
     },
     "weighted avg": {
-      "precision": 0.6610922683562,
-      "recall": 0.6638339370298133,
-      "f1-score": 0.6602042543746894,
+      "precision": 0.7102816950541814,
+      "recall": 0.7123154081916968,
+      "f1-score": 0.7097979846872217,
       "support": 7178.0
     }
   },
   "cm": [
     [
-      577,
-      6,
-      104,
-      37,
-      107,
-      111,
-      16
+      618,
+      15,
+      105,
+      27,
+      77,
+      103,
+      13
     ],
     [
-      36,
-      45,
-      11,
+      29,
+      63,
+      8,
+      1,
       3,
       7,
-      9,
       0
     ],
     [
-      117,
-      5,
-      426,
-      29,
-      132,
-      212,
-      103
-    ],
-    [
-      26,
+      114,
       1,
-      26,
-      1558,
-      88,
-      39,
-      36
+      462,
+      23,
+      95,
+      237,
+      92
     ],
     [
-      64,
+      25,
       0,
-      51,
-      84,
-      852,
-      165,
-      17
+      20,
+      1597,
+      72,
+      25,
+      35
     ],
     [
-      135,
+      48,
+      2,
+      50,
+      67,
+      897,
+      158,
+      11
+    ],
+    [
+      116,
       3,
-      131,
-      64,
-      236,
-      663,
-      15
+      100,
+      32,
+      178,
+      809,
+      9
     ],
     [
-      16,
-      1,
-      81,
-      42,
-      31,
-      16,
-      644
+      19,
+      0,
+      72,
+      43,
+      17,
+      13,
+      667
     ]
   ],
   "best": {
-    "weights": {
-      "val": 0.45,
-      "v2": 0.4,
-      "v1": 0.15
-    },
+    "encoders": [
+      "mbf_va_mtl",
+      "afew"
+    ],
+    "heads": [
+      "mlp42.npz",
+      "mlp2026.npz"
+    ],
+    "fusion": "log",
+    "transfer_weight": 0.65,
+    "detail_weight": 0.0,
+    "detail_tta": "shift",
+    "transfer_flip": true,
+    "correct": 1936,
+    "accuracy": 0.7183673469387755,
+    "macro": 0.6818773810117851,
+    "nll": 0.7855939865112305,
+    "model": "best.keras",
+    "params": 1424357,
     "tta": "scale",
     "views": 14,
-    "accuracy": 0.6586270871985158,
-    "correct": 1775,
-    "macro": 0.6126538075158328,
-    "nll": 0.9280626073065773,
-    "params": 1424357,
-    "model": "best.keras",
     "flip": true
   },
   "experiments": [
     {
-      "weights": {
-        "v2": 1.0
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6493506493506493,
-      "correct": 1750,
-      "macro": 0.6028282771423665,
-      "nll": 0.9411874989276537
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1861,
+      "accuracy": 0.6905380333951763,
+      "macro": 0.6469087562759942,
+      "nll": 0.8629462718963623
     },
     {
-      "weights": {
-        "val": 1.0
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6504638218923933,
-      "correct": 1753,
-      "macro": 0.6030822982757519,
-      "nll": 0.9417315871843891
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1903,
+      "accuracy": 0.7061224489795919,
+      "macro": 0.6609893285916748,
+      "nll": 0.8498733639717102
     },
     {
-      "weights": {
-        "val": 0.5,
-        "v2": 0.5
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6500927643784786,
-      "correct": 1752,
-      "macro": 0.6062566491056277,
-      "nll": 0.9391274569927504
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6646409129084435,
+      "nll": 0.8427290320396423
     },
     {
-      "weights": {
-        "val": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6493506493506493,
-      "correct": 1750,
-      "macro": 0.6022408737003212,
-      "nll": 0.9351260530037989
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1902,
+      "accuracy": 0.7057513914656772,
+      "macro": 0.6583745035373948,
+      "nll": 0.8415473699569702
     },
     {
-      "weights": {
-        "val": 1.0
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6534322820037106,
-      "correct": 1761,
-      "macro": 0.6044887432959003,
-      "nll": 0.9303079051913993
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1868,
+      "accuracy": 0.6931354359925789,
+      "macro": 0.6535354789143539,
+      "nll": 0.8526959419250488
     },
     {
-      "weights": {
-        "val": 0.5,
-        "v2": 0.5
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6515769944341373,
-      "correct": 1756,
-      "macro": 0.6065945767622368,
-      "nll": 0.9268879971633771
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1892,
+      "accuracy": 0.7020408163265306,
+      "macro": 0.6610387337204378,
+      "nll": 0.8423208594322205
     },
     {
-      "weights": {
-        "val": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6545454545454545,
-      "correct": 1764,
-      "macro": 0.6090778803624681,
-      "nll": 0.9273438016909107
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.6589447931046791,
+      "nll": 0.8376201391220093
     },
     {
-      "weights": {
-        "val": 1.0
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6519480519480519,
-      "correct": 1757,
-      "macro": 0.6073671674004925,
-      "nll": 0.9312945119114462
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1903,
+      "accuracy": 0.7061224489795919,
+      "macro": 0.6566912394518479,
+      "nll": 0.8387041091918945
     },
     {
-      "weights": {
-        "val": 0.5,
-        "v2": 0.5
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6541743970315399,
-      "correct": 1763,
-      "macro": 0.6070064493250512,
-      "nll": 0.9269152356692428
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1862,
+      "accuracy": 0.6909090909090909,
+      "macro": 0.6468588369196445,
+      "nll": 0.857616662979126
     },
     {
-      "weights": {
-        "val": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6586270871985158,
-      "correct": 1775,
-      "macro": 0.6126538075158328,
-      "nll": 0.9280626073065773
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1897,
+      "accuracy": 0.7038961038961039,
+      "macro": 0.6614956254461639,
+      "nll": 0.8423438668251038
     },
     {
-      "weights": {
-        "loss": 1.0
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6500927643784786,
-      "correct": 1752,
-      "macro": 0.6076711855061694,
-      "nll": 0.9344523750592649
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6581359139354811,
+      "nll": 0.8356795907020569
     },
     {
-      "weights": {
-        "loss": 0.5,
-        "v2": 0.5
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6523191094619666,
-      "correct": 1758,
-      "macro": 0.6076608974266995,
-      "nll": 0.9370250038763376
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.6602333432055552,
+      "nll": 0.8373483419418335
     },
     {
-      "weights": {
-        "loss": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "flip",
-      "views": 2,
-      "accuracy": 0.6526901669758812,
-      "correct": 1759,
-      "macro": 0.6060931071570158,
-      "nll": 0.933107266541292
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1872,
+      "accuracy": 0.6946196660482374,
+      "macro": 0.6524721555667723,
+      "nll": 0.8478538393974304
     },
     {
-      "weights": {
-        "loss": 1.0
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6567717996289425,
-      "correct": 1770,
-      "macro": 0.6089461582005609,
-      "nll": 0.9220412562172223
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1880,
+      "accuracy": 0.6975881261595547,
+      "macro": 0.6549756948696809,
+      "nll": 0.8354476094245911
     },
     {
-      "weights": {
-        "loss": 0.5,
-        "v2": 0.5
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6556586270871985,
-      "correct": 1767,
-      "macro": 0.6098894504311627,
-      "nll": 0.9241116775812483
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6604672119473405,
+      "nll": 0.8311801552772522
     },
     {
-      "weights": {
-        "loss": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "shift",
-      "views": 10,
-      "accuracy": 0.6564007421150279,
-      "correct": 1769,
-      "macro": 0.608774479940485,
-      "nll": 0.9246122337070932
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6576758852433919,
+      "nll": 0.8349058628082275
     },
     {
-      "weights": {
-        "loss": 1.0
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6538033395176253,
-      "correct": 1762,
-      "macro": 0.6057948442517022,
-      "nll": 0.9230734799013663
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1863,
+      "accuracy": 0.6912801484230056,
+      "macro": 0.6458553917649957,
+      "nll": 0.8625178337097168
     },
     {
-      "weights": {
-        "loss": 0.5,
-        "v2": 0.5
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6538033395176253,
-      "correct": 1762,
-      "macro": 0.6081965368825142,
-      "nll": 0.9241432159617996
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.6632162062282344,
+      "nll": 0.8492951989173889
     },
     {
-      "weights": {
-        "loss": 0.45,
-        "v2": 0.4,
-        "v1": 0.15
-      },
-      "tta": "scale",
-      "views": 14,
-      "accuracy": 0.6560296846011132,
-      "correct": 1768,
-      "macro": 0.6110880782475726,
-      "nll": 0.925355804540572
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6650777693073426,
+      "nll": 0.8420014381408691
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1897,
+      "accuracy": 0.7038961038961039,
+      "macro": 0.6567837147149056,
+      "nll": 0.8406438231468201
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1868,
+      "accuracy": 0.6931354359925789,
+      "macro": 0.652817422328318,
+      "nll": 0.8523372411727905
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1889,
+      "accuracy": 0.7009276437847867,
+      "macro": 0.6598637691742899,
+      "nll": 0.8418172597885132
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1904,
+      "accuracy": 0.7064935064935065,
+      "macro": 0.6582658941615708,
+      "nll": 0.8369595408439636
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1893,
+      "accuracy": 0.7024118738404452,
+      "macro": 0.6533487043469955,
+      "nll": 0.837847113609314
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1859,
+      "accuracy": 0.689795918367347,
+      "macro": 0.6461257899965581,
+      "nll": 0.8573279976844788
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1902,
+      "accuracy": 0.7057513914656772,
+      "macro": 0.6631823642304988,
+      "nll": 0.8418481349945068
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6625358204563082,
+      "nll": 0.8349473476409912
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1903,
+      "accuracy": 0.7061224489795919,
+      "macro": 0.6597712586189394,
+      "nll": 0.8363651633262634
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1866,
+      "accuracy": 0.6923933209647495,
+      "macro": 0.6465016741367761,
+      "nll": 0.847629189491272
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1880,
+      "accuracy": 0.6975881261595547,
+      "macro": 0.6556264911456055,
+      "nll": 0.8350301384925842
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1895,
+      "accuracy": 0.7031539888682746,
+      "macro": 0.6552626723846698,
+      "nll": 0.8305251002311707
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear0.2.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1898,
+      "accuracy": 0.7042671614100185,
+      "macro": 0.6567492081044911,
+      "nll": 0.833980143070221
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1873,
+      "accuracy": 0.6949907235621521,
+      "macro": 0.646957367586377,
+      "nll": 0.8511788249015808
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1904,
+      "accuracy": 0.7064935064935065,
+      "macro": 0.6640875505668463,
+      "nll": 0.8345226645469666
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1917,
+      "accuracy": 0.7113172541743971,
+      "macro": 0.6676528431248767,
+      "nll": 0.8243722319602966
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1913,
+      "accuracy": 0.7098330241187384,
+      "macro": 0.6724433499585449,
+      "nll": 0.8208714127540588
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1891,
+      "accuracy": 0.701669758812616,
+      "macro": 0.6633205781711393,
+      "nll": 0.8415497541427612
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1912,
+      "accuracy": 0.7094619666048237,
+      "macro": 0.6680300248568851,
+      "nll": 0.8276024460792542
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1914,
+      "accuracy": 0.710204081632653,
+      "macro": 0.6698527707699579,
+      "nll": 0.8198385238647461
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.6698895335969898,
+      "nll": 0.8184827566146851
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1877,
+      "accuracy": 0.6964749536178108,
+      "macro": 0.6506476494484605,
+      "nll": 0.8419226408004761
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1895,
+      "accuracy": 0.7031539888682746,
+      "macro": 0.6599331096758795,
+      "nll": 0.8237252235412598
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1925,
+      "accuracy": 0.7142857142857143,
+      "macro": 0.6723309321333499,
+      "nll": 0.8154981732368469
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1915,
+      "accuracy": 0.7105751391465677,
+      "macro": 0.6704974237093568,
+      "nll": 0.8164585828781128
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1892,
+      "accuracy": 0.7020408163265306,
+      "macro": 0.6664920451347883,
+      "nll": 0.8335408568382263
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6668886165445947,
+      "nll": 0.8182165026664734
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1921,
+      "accuracy": 0.7128014842300556,
+      "macro": 0.6738479981808749,
+      "nll": 0.8121643662452698
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6700874941258205,
+      "nll": 0.814781129360199
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1868,
+      "accuracy": 0.6931354359925789,
+      "macro": 0.6452056515733394,
+      "nll": 0.8506675362586975
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1914,
+      "accuracy": 0.710204081632653,
+      "macro": 0.6693984473743445,
+      "nll": 0.8337609767913818
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1914,
+      "accuracy": 0.710204081632653,
+      "macro": 0.6698080406029142,
+      "nll": 0.8233183026313782
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1920,
+      "accuracy": 0.712430426716141,
+      "macro": 0.6753011728495476,
+      "nll": 0.8194183111190796
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1892,
+      "accuracy": 0.7020408163265306,
+      "macro": 0.6638976528290387,
+      "nll": 0.8410998582839966
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1909,
+      "accuracy": 0.7083487940630798,
+      "macro": 0.6669494000602112,
+      "nll": 0.8268996477127075
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1915,
+      "accuracy": 0.7105751391465677,
+      "macro": 0.6689293382214883,
+      "nll": 0.8188281059265137
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1912,
+      "accuracy": 0.7094619666048237,
+      "macro": 0.6721688265842917,
+      "nll": 0.8170445561408997
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1878,
+      "accuracy": 0.6968460111317254,
+      "macro": 0.6519216446719247,
+      "nll": 0.841484546661377
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1910,
+      "accuracy": 0.7087198515769945,
+      "macro": 0.663484060162566,
+      "nll": 0.8228729367256165
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1923,
+      "accuracy": 0.713543599257885,
+      "macro": 0.674980146778753,
+      "nll": 0.8141469955444336
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1917,
+      "accuracy": 0.7113172541743971,
+      "macro": 0.6752955196891681,
+      "nll": 0.8145564198493958
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1891,
+      "accuracy": 0.701669758812616,
+      "macro": 0.6666764993792774,
+      "nll": 0.8331705331802368
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1902,
+      "accuracy": 0.7057513914656772,
+      "macro": 0.6657431115623093,
+      "nll": 0.8174516558647156
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1927,
+      "accuracy": 0.7150278293135436,
+      "macro": 0.6745234533967029,
+      "nll": 0.8109016418457031
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1915,
+      "accuracy": 0.7105751391465677,
+      "macro": 0.6738789022567345,
+      "nll": 0.812945544719696
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1882,
+      "accuracy": 0.6983302411873841,
+      "macro": 0.6631136901945913,
+      "nll": 0.8447481989860535
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1897,
+      "accuracy": 0.7038961038961039,
+      "macro": 0.6698854411006485,
+      "nll": 0.8283413052558899
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1904,
+      "accuracy": 0.7064935064935065,
+      "macro": 0.6694127574212312,
+      "nll": 0.8201689124107361
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1895,
+      "accuracy": 0.7031539888682746,
+      "macro": 0.6657448332650675,
+      "nll": 0.8210299611091614
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1886,
+      "accuracy": 0.6998144712430426,
+      "macro": 0.6607288579169891,
+      "nll": 0.8355255722999573
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1905,
+      "accuracy": 0.7068645640074211,
+      "macro": 0.6718286285430818,
+      "nll": 0.8218968510627747
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1896,
+      "accuracy": 0.7035250463821893,
+      "macro": 0.6686266132954328,
+      "nll": 0.8161373734474182
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1897,
+      "accuracy": 0.7038961038961039,
+      "macro": 0.6679824192778503,
+      "nll": 0.8191158175468445
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1886,
+      "accuracy": 0.6998144712430426,
+      "macro": 0.6599546845274904,
+      "nll": 0.8292818665504456
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1900,
+      "accuracy": 0.7050092764378478,
+      "macro": 0.6710878794028635,
+      "nll": 0.813804030418396
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1903,
+      "accuracy": 0.7061224489795919,
+      "macro": 0.6739326053620268,
+      "nll": 0.8113338947296143
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1898,
+      "accuracy": 0.7042671614100185,
+      "macro": 0.6706220517118426,
+      "nll": 0.8202467560768127
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1886,
+      "accuracy": 0.6998144712430426,
+      "macro": 0.6635128171051324,
+      "nll": 0.8222389221191406
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1899,
+      "accuracy": 0.7046382189239332,
+      "macro": 0.671562702645068,
+      "nll": 0.8095143437385559
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1894,
+      "accuracy": 0.7027829313543599,
+      "macro": 0.6702786499329151,
+      "nll": 0.8089213371276855
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1902,
+      "accuracy": 0.7057513914656772,
+      "macro": 0.6733678075685766,
+      "nll": 0.8191083669662476
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1888,
+      "accuracy": 0.700556586270872,
+      "macro": 0.6666389233445597,
+      "nll": 0.843555212020874
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1912,
+      "accuracy": 0.7094619666048237,
+      "macro": 0.6735808593757774,
+      "nll": 0.8263844847679138
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1898,
+      "accuracy": 0.7042671614100185,
+      "macro": 0.6703272976692591,
+      "nll": 0.8172125816345215
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1898,
+      "accuracy": 0.7042671614100185,
+      "macro": 0.6685129386806493,
+      "nll": 0.8166740536689758
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1899,
+      "accuracy": 0.7046382189239332,
+      "macro": 0.6651389128509235,
+      "nll": 0.8344389796257019
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1914,
+      "accuracy": 0.710204081632653,
+      "macro": 0.6760361114299988,
+      "nll": 0.8200242519378662
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6741088346214487,
+      "nll": 0.8132277727127075
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1895,
+      "accuracy": 0.7031539888682746,
+      "macro": 0.6673342719817358,
+      "nll": 0.8147615790367126
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1889,
+      "accuracy": 0.7009276437847867,
+      "macro": 0.6610651679729856,
+      "nll": 0.8281992077827454
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1903,
+      "accuracy": 0.7061224489795919,
+      "macro": 0.6754426101091919,
+      "nll": 0.8114118576049805
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.6759818641528723,
+      "nll": 0.8072813749313354
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6707522775059503,
+      "nll": 0.814281165599823
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1898,
+      "accuracy": 0.7042671614100185,
+      "macro": 0.6667420336673066,
+      "nll": 0.8212093710899353
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1912,
+      "accuracy": 0.7094619666048237,
+      "macro": 0.675774871344186,
+      "nll": 0.8071961402893066
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1910,
+      "accuracy": 0.7087198515769945,
+      "macro": 0.6783797028976049,
+      "nll": 0.8049458861351013
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear8.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6739763584952713,
+      "nll": 0.813201367855072
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6646532046055119,
+      "nll": 0.8324902057647705
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1928,
+      "accuracy": 0.7153988868274582,
+      "macro": 0.6821199350496421,
+      "nll": 0.8099183440208435
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1933,
+      "accuracy": 0.7172541743970315,
+      "macro": 0.6812338305516795,
+      "nll": 0.7947601079940796
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1936,
+      "accuracy": 0.7183673469387755,
+      "macro": 0.6829805287639977,
+      "nll": 0.7875362634658813
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1907,
+      "accuracy": 0.7076066790352504,
+      "macro": 0.6677388502714345,
+      "nll": 0.8239145278930664
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1920,
+      "accuracy": 0.712430426716141,
+      "macro": 0.6773292226053428,
+      "nll": 0.8042709827423096
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1936,
+      "accuracy": 0.7183673469387755,
+      "macro": 0.6812355024878342,
+      "nll": 0.7915877103805542
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1928,
+      "accuracy": 0.7153988868274582,
+      "macro": 0.679740160480095,
+      "nll": 0.7864345908164978
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1899,
+      "accuracy": 0.7046382189239332,
+      "macro": 0.6630446419232368,
+      "nll": 0.8183653354644775
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.6797402758184189,
+      "nll": 0.797002375125885
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1937,
+      "accuracy": 0.7187384044526902,
+      "macro": 0.6825899074071471,
+      "nll": 0.7872964143753052
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1932,
+      "accuracy": 0.7168831168831169,
+      "macro": 0.6822204292989279,
+      "nll": 0.7874780893325806
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1909,
+      "accuracy": 0.7083487940630798,
+      "macro": 0.6705377838215201,
+      "nll": 0.812086284160614
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1915,
+      "accuracy": 0.7105751391465677,
+      "macro": 0.6720224370292119,
+      "nll": 0.7934760451316833
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1933,
+      "accuracy": 0.7172541743970315,
+      "macro": 0.6802345835632098,
+      "nll": 0.7855374813079834
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1936,
+      "accuracy": 0.7183673469387755,
+      "macro": 0.681925403909496,
+      "nll": 0.7867826819419861
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1894,
+      "accuracy": 0.7027829313543599,
+      "macro": 0.6653103562434509,
+      "nll": 0.8321091532707214
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.6808534465020406,
+      "nll": 0.8092687129974365
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1929,
+      "accuracy": 0.7157699443413729,
+      "macro": 0.6770998029408368,
+      "nll": 0.7937616109848022
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1932,
+      "accuracy": 0.7168831168831169,
+      "macro": 0.6788913795529393,
+      "nll": 0.7860351800918579
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1902,
+      "accuracy": 0.7057513914656772,
+      "macro": 0.6648750939049012,
+      "nll": 0.8235521912574768
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1933,
+      "accuracy": 0.7172541743970315,
+      "macro": 0.680854300019809,
+      "nll": 0.8036285638809204
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.679803939820851,
+      "nll": 0.7905811667442322
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.6783965937531534,
+      "nll": 0.7849110960960388
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1893,
+      "accuracy": 0.7024118738404452,
+      "macro": 0.6616274618269714,
+      "nll": 0.8178821206092834
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1933,
+      "accuracy": 0.7172541743970315,
+      "macro": 0.6818131278787238,
+      "nll": 0.7959505915641785
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1936,
+      "accuracy": 0.7183673469387755,
+      "macro": 0.6818773810117851,
+      "nll": 0.7855939865112305
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1929,
+      "accuracy": 0.7157699443413729,
+      "macro": 0.679279816977732,
+      "nll": 0.7850903272628784
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1908,
+      "accuracy": 0.7079777365491651,
+      "macro": 0.6698599427733141,
+      "nll": 0.8116633296012878
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1926,
+      "accuracy": 0.7146567717996289,
+      "macro": 0.6758639017481313,
+      "nll": 0.7924901843070984
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.6807412944267465,
+      "nll": 0.783893346786499
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.6778861654357129,
+      "nll": 0.7844358086585999
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1890,
+      "accuracy": 0.7012987012987013,
+      "macro": 0.6607919584877865,
+      "nll": 0.8375055193901062
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1923,
+      "accuracy": 0.713543599257885,
+      "macro": 0.6772428608186071,
+      "nll": 0.8159435391426086
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1925,
+      "accuracy": 0.7142857142857143,
+      "macro": 0.6821898949696811,
+      "nll": 0.8011443614959717
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1926,
+      "accuracy": 0.7146567717996289,
+      "macro": 0.6779765909440654,
+      "nll": 0.7932637333869934
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1904,
+      "accuracy": 0.7064935064935065,
+      "macro": 0.6670296845282795,
+      "nll": 0.8285585641860962
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1913,
+      "accuracy": 0.7098330241187384,
+      "macro": 0.6718477668348586,
+      "nll": 0.809815526008606
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1927,
+      "accuracy": 0.7150278293135436,
+      "macro": 0.6804858463357654,
+      "nll": 0.7974152565002441
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1927,
+      "accuracy": 0.7150278293135436,
+      "macro": 0.681081547540684,
+      "nll": 0.7915758490562439
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1897,
+      "accuracy": 0.7038961038961039,
+      "macro": 0.6619439582842144,
+      "nll": 0.8263553977012634
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1925,
+      "accuracy": 0.7142857142857143,
+      "macro": 0.6738319887072846,
+      "nll": 0.8039575219154358
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1923,
+      "accuracy": 0.713543599257885,
+      "macro": 0.6814625826671018,
+      "nll": 0.7921152114868164
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1927,
+      "accuracy": 0.7150278293135436,
+      "macro": 0.679406741607999,
+      "nll": 0.7896023392677307
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1906,
+      "accuracy": 0.7072356215213358,
+      "macro": 0.669538456011745,
+      "nll": 0.8191094398498535
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1914,
+      "accuracy": 0.710204081632653,
+      "macro": 0.675924460049413,
+      "nll": 0.7995879054069519
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1927,
+      "accuracy": 0.7150278293135436,
+      "macro": 0.6804918409798371,
+      "nll": 0.7897354960441589
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": false,
+      "correct": 1930,
+      "accuracy": 0.7161410018552876,
+      "macro": 0.6828279378555387,
+      "nll": 0.788547694683075
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1890,
+      "accuracy": 0.7012987012987013,
+      "macro": 0.6603739647587089,
+      "nll": 0.837126612663269
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1930,
+      "accuracy": 0.7161410018552876,
+      "macro": 0.678712782445211,
+      "nll": 0.8153508901596069
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1926,
+      "accuracy": 0.7146567717996289,
+      "macro": 0.6771172642337603,
+      "nll": 0.8002982139587402
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1928,
+      "accuracy": 0.7153988868274582,
+      "macro": 0.678470424076118,
+      "nll": 0.7920657396316528
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6659906183845213,
+      "nll": 0.8282178640365601
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1924,
+      "accuracy": 0.7139146567717997,
+      "macro": 0.6751144154634156,
+      "nll": 0.8092590570449829
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1928,
+      "accuracy": 0.7153988868274582,
+      "macro": 0.6803421783132398,
+      "nll": 0.7965956330299377
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "linear",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.680050753792871,
+      "nll": 0.7903856635093689
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1892,
+      "accuracy": 0.7020408163265306,
+      "macro": 0.6604191302236914,
+      "nll": 0.8259732127189636
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1929,
+      "accuracy": 0.7157699443413729,
+      "macro": 0.6781562496954618,
+      "nll": 0.8031748533248901
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1934,
+      "accuracy": 0.7176252319109462,
+      "macro": 0.6784059538481964,
+      "nll": 0.7908679842948914
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.0,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1925,
+      "accuracy": 0.7142857142857143,
+      "macro": 0.677284181502049,
+      "nll": 0.7878630757331848
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.35,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1901,
+      "accuracy": 0.7053803339517625,
+      "macro": 0.6677218519299168,
+      "nll": 0.818790853023529
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.5,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1921,
+      "accuracy": 0.7128014842300556,
+      "macro": 0.6783773113092251,
+      "nll": 0.798879861831665
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.65,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1931,
+      "accuracy": 0.7165120593692023,
+      "macro": 0.681200155393317,
+      "nll": 0.7885584831237793
+    },
+    {
+      "encoders": [
+        "mbf_va_mtl",
+        "afew"
+      ],
+      "heads": [
+        "linear1.npz",
+        "mlp42.npz",
+        "mlp2026.npz"
+      ],
+      "fusion": "log",
+      "transfer_weight": 0.8,
+      "detail_weight": 0.4,
+      "detail_tta": "shift",
+      "transfer_flip": true,
+      "correct": 1933,
+      "accuracy": 0.7172541743970315,
+      "macro": 0.6805994187861407,
+      "nll": 0.7868587374687195
     }
   ]
 }

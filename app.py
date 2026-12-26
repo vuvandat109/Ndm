@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, File, UploadFile
 from fastapi.responses import FileResponse
 from tensorflow import keras
 from prepare import names
-from inference import probabilities
+from fusion import Predictor
 
 root = Path(__file__).parent
 app = FastAPI(title="FER Lab")
@@ -23,6 +23,7 @@ mode = config.get("tta", "flip" if config["flip"] else "plain")
 assert (
     summary["classes"] == names and config["params"] == model.count_params()
 ), "Mismatched model and metrics"
+predictor = Predictor(model, config)
 lock = threading.Lock()
 cv2.setNumThreads(2)
 
@@ -75,7 +76,7 @@ def predict(file: UploadFile = File(...), cropped: bool = False):
                     for x, y, i, j in boxes
                 ]
             )
-            scores = probabilities(model, batch[..., None], mode)
+            scores = predictor(batch[..., None])
             for rect, row in zip(boxes, scores):
                 faces.append(
                     dict(

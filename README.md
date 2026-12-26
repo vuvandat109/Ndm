@@ -1,12 +1,23 @@
 # Nhận dạng biểu cảm khuôn mặt bằng CNN
 
-**CNN v3 đạt 66,38% trên 7.178 ảnh test FER2013**, tăng 0,43 điểm phần trăm so với v2. [Xem báo cáo PDF](docs/Ket-qua-FER2013-v3.pdf) · [Tải báo cáo Word](docs/Ket-qua-FER2013-v3.docx)
+**CNN v4 dự đoán đúng 5.113/7.178 ảnh test FER2013 (71,23%), đạt mục tiêu 70%.** So với v3, số ảnh đúng tăng 348, tương ứng +4,85 điểm phần trăm. Macro F1 đạt 68,72%.
 
-Ứng dụng FER Lab phân loại ảnh khuôn mặt thành bảy nhãn của FER2013. Kho đã có trọng số **best.keras** nên bạn có thể chạy thử ngay sau khi cài thư viện. Không cần tải tập ảnh nếu chỉ dùng giao diện.
+[Báo cáo PDF](docs/Ket-qua-FER2013-v4.pdf) · [Báo cáo Word](docs/Ket-qua-FER2013-v4.docx) · [Chỉ số](metrics.json) · [Dự đoán từng ảnh](predictions.csv) · [So sánh với v3](v4/comparison.json) · [Thử nghiệm trên validation](v4/selection.json) · [Kiểm thử ứng dụng](test-log.txt)
+
+| Bản | Đúng / 7.178 | Accuracy | Macro F1 |
+| --- | ---: | ---: | ---: |
+| [v1](https://github.com/vuvandat109/Ndm/tree/06072b522746f43d5b4b22f2a704ccbba623b169) | 4.364 | 60,80% | 56,28% |
+| [v2](https://github.com/vuvandat109/Ndm/tree/6434ae6694f6eb89cf69071124eb94a2b67a38ad) | 4.734 | 65,95% | 62,22% |
+| [v3](https://github.com/vuvandat109/Ndm/tree/43457e05c3d0e601c0d2d5276856b9864d2208c9) | 4.765 | 66,38% | 62,81% |
+| **v4** | **5.113** | **71,23%** | **68,72%** |
+
+V4 sửa được 641 lỗi của v3, đồng thời đoán sai 293 ảnh mà v3 từng đoán đúng. Hai phiên bản cùng đúng 4.472 ảnh và cùng sai 1.772 ảnh.
+
+Đây là kết quả của **tổ hợp CNN có dùng trọng số học trước bên ngoài FER2013**. Các phiên bản cũ chỉ dùng dữ liệu của dự án. Độ chính xác trên ảnh cắt sẵn trong tập test chưa phản ánh độ chính xác khi dùng webcam.
 
 ## Chạy trên Windows
 
-Cài Python 3.12 x64 có Python Launcher. Chọn Code → Download ZIP, giải nén rồi nhấp đúp **start.bat**. Lần đầu cần mạng để cài thư viện. Sau khi máy chủ khởi động, mở http://127.0.0.1:8000 nếu trình duyệt chưa tự mở. Dừng bằng Ctrl+C.
+Cài Python 3.12 x64 có Python Launcher. Chọn Code → Download ZIP, giải nén rồi nhấp đúp **start.bat**. Lần đầu cần kết nối mạng để cài thư viện và tải hai mô hình ONNX (khoảng 24 MB). Ứng dụng kiểm tra SHA-256 trước khi sử dụng. Sau khi máy chủ khởi động, mở http://127.0.0.1:8000 nếu trình duyệt chưa tự mở. Dừng bằng Ctrl+C.
 
 Cách chạy bằng PowerShell nếu đã có Git
 
@@ -22,90 +33,82 @@ Trên Linux dùng Python 3.12, tạo môi trường ảo rồi chạy pip instal
 
 * Chọn ảnh JPG, PNG, WebP tối đa 8 MB và 16 megapixel. Với ảnh chỉ chứa khuôn mặt cắt sát như FER2013, chọn ô tương ứng trước khi tải.
 * Với ảnh thông thường hoặc webcam, Haar Cascade phát hiện khuôn mặt chính diện. Nếu có nhiều mặt, chọn số khung để xem điểm. Cho phép camera khi trình duyệt hỏi. Webcam dùng localhost hoặc HTTPS.
-* Xem **Kết quả test** để đọc precision, recall, F1, ma trận nhầm lẫn và đường học. Điểm Softmax trên từng ảnh chưa được hiệu chuẩn. Không dùng nhãn để kết luận tâm lý con người.
+* Xem **Kết quả test** để đọc precision, recall, F1, ma trận nhầm lẫn và đường học. Điểm tổng hợp trên từng ảnh chưa được hiệu chuẩn. Không dùng nhãn để kết luận tâm lý con người.
 * Chỉ dùng ảnh đã được đồng ý. Máy chủ mặc định lắng nghe trên máy cá nhân, không lưu ảnh bằng mã nhận dạng. Không đưa API này lên Internet khi chưa bổ sung xác thực và giới hạn tài nguyên.
 
-## Kết quả FER2013
+## Kết quả theo lớp
 
-Trên cùng 7.178 ảnh test FER2013, v3 dự đoán đúng 4.765 ảnh, đạt 66,38% accuracy và 62,81% Macro F1. So với v2, chênh lệch là +31 ảnh đúng, +0,43 điểm phần trăm accuracy và +0,59 điểm phần trăm Macro F1.
+| Lớp | Số ảnh | Precision | Recall | F1 v3 | F1 v4 | Δ F1 (điểm %) |
+|---|---:|---:|---:|---:|---:|---:|
+| angry | 958 | 63,78% | 64,51% | 59,82% | 64,14% | +4,32 |
+| disgust | 111 | 75,00% | 56,76% | 52,33% | 64,62% | +12,29 |
+| fear | 1.024 | 56,55% | 45,12% | 45,95% | 50,19% | +4,24 |
+| happy | 1.774 | 89,22% | 90,02% | 86,77% | 89,62% | +2,85 |
+| neutral | 1.233 | 66,99% | 72,75% | 63,44% | 69,75% | +6,31 |
+| sad | 1.247 | 59,84% | 64,88% | 53,86% | 62,25% | +8,40 |
+| surprise | 831 | 80,65% | 80,26% | 77,50% | 80,46% | +2,96 |
 
-| Bản | Đúng / 7.178 | Accuracy | Macro F1 |
-| --- | ---: | ---: | ---: |
-| [v1](https://github.com/vuvandat109/Ndm/tree/06072b522746f43d5b4b22f2a704ccbba623b169) | 4.364 | 60,80% | 56,28% |
-| [v2](https://github.com/vuvandat109/Ndm/tree/6434ae6694f6eb89cf69071124eb94a2b67a38ad) | 4.734 | 65,95% | 62,22% |
-| v3 | 4.765 | 66,38% | 62,81% |
+Precision và recall thuộc bản v4. Lớp có F1 thấp nhất là fear (50,19%). Lỗi thường gặp nhất là 237 ảnh fear bị dự đoán thành sad. Ma trận có nhãn thật theo hàng và nhãn dự đoán theo cột.
 
-V3 sửa được 149 lỗi của v2 và dự đoán sai 118 ảnh mà v2 từng đoán đúng. Cả hai cùng đúng 4.616 ảnh và cùng sai 2.295 ảnh.
+![Ma trận nhầm lẫn](cm.png)
 
-[Chỉ số](metrics.json) · [Dự đoán từng ảnh](predictions.csv) · [Đối chiếu với v2](v3/comparison.json) · [Báo cáo PDF](docs/Ket-qua-FER2013-v3.pdf) · [Báo cáo Word](docs/Ket-qua-FER2013-v3.docx)
+## Cách dự đoán của v4
 
-### Chất lượng trên từng lớp
+1. **Nhánh CNN của dự án** chiếm 35%. Nhánh này dùng toàn bộ đầu ra v3. Tệp `best.keras` giữ nguyên ba CNN của v3, mỗi CNN dùng 14 biến thể của ảnh. Mô hình phụ `v4/detail.keras` là ứng viên dùng khi so sánh trên validation, không tham gia dự đoán cuối cùng.
+2. **Nhánh học chuyển giao** chiếm 65%, dùng ảnh gốc và ảnh lật ngang. MobileFaceNet và EfficientNet-B0 giữ nguyên trọng số. Với mỗi ảnh xám, chương trình tạo ba kênh, đổi kích thước về 112 × 112 và 224 × 224 rồi chuẩn hóa theo từng mạng. Hai véc-tơ đặc trưng 512 và 1.280 chiều được chuẩn hóa L2 riêng. Ghép thêm 18 đầu ra thô chia cho 40 để thu được 1.810 đầu vào cho bộ phân loại 7 lớp. Các tệp được chọn gồm `mlp42.npz`, `mlp2026.npz`.
+3. **Kết hợp** bằng trung bình có trọng số của log xác suất rồi chuẩn hóa bằng Softmax. Chọn nhãn có điểm cao nhất. Ứng dụng và mã đánh giá dùng chung [fusion.py](fusion.py).
 
-| Lớp | Số ảnh | Precision | Recall | F1 v2 | F1 v3 | Δ F1 (điểm %) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| angry | 958 | 59,42% | 60,23% | 58,85% | 59,82% | +0,97 |
-| disgust | 111 | 73,77% | 40,54% | 50,00% | 52,33% | +2,33 |
-| fear | 1.024 | 51,33% | 41,60% | 47,38% | 45,95% | -1,42 |
-| happy | 1.774 | 85,75% | 87,82% | 86,35% | 86,77% | +0,43 |
-| neutral | 1.233 | 58,64% | 69,10% | 62,92% | 63,44% | +0,52 |
-| sad | 1.247 | 54,57% | 53,17% | 53,23% | 53,86% | +0,63 |
-| surprise | 831 | 77,50% | 77,50% | 76,81% | 77,50% | +0,69 |
+### Huấn luyện và chọn mô hình
 
-Lớp happy có F1 cao nhất (86,77%), còn fear có F1 thấp nhất (45,95%). Lỗi thường gặp nhất là dự đoán neutral cho 236 ảnh có nhãn sad. F1 tăng ở 6 trong 7 lớp. Riêng lớp fear giảm 1,42 điểm phần trăm so với v2. Precision và recall trong bảng là của v3. Các con số áp dụng cho ảnh đã cắt mặt, chưa phản ánh độ chính xác từ webcam.
+Chỉ dùng train để học bộ phân loại. Thử hồi quy logistic với C bằng 0,2, 1 và 8. Huấn luyện thêm hai mạng có một tầng ẩn ReLU 128 nút và đường nối trực tiếp tới đầu ra, dùng AdamW trong 20 vòng, seed 42 và 2026. Giữ vòng có log loss validation thấp nhất, tương ứng vòng 20 cho seed 42 và vòng 15 cho seed 2026. Một phép thử logistic chạm giới hạn 250 lần lặp. Cấu hình cuối chỉ dùng hai mạng ReLU cho phần phân loại của nhánh chuyển giao. Đồ thị bên dưới mô tả một lần huấn luyện bộ phân loại, còn điểm tổng hợp lấy từ cấu hình đã chọn.
 
-![Ma trận nhầm lẫn của v3](cm.png)
+![Bộ phân loại thử nghiệm](history.png)
 
-## Mô hình mặc định
+[Nhật ký seed 42](v4/train42.csv) · [Nhật ký seed 2026](v4/train2026.csv) · [CNN 10 lớp](v4/detail.csv)
 
-**45% CNN tinh chỉnh vòng 11 + 40% CNN v2 + 15% CNN v1.** Mỗi ảnh đi qua 3 mạng. Điểm của từng lớp là trung bình có trọng số của các đầu ra Softmax. Cấu hình dùng 14 lượt cho mỗi mạng, gồm ảnh gốc, bốn bản dịch một pixel và hai bản đổi tỷ lệ 94% và 106%, mỗi ảnh kèm bản lật ngang. Tệp `best.keras` chứa toàn bộ 1.424.357 tham số cần cho cấu hình này. So với v2 chạy một mạng với 10 lượt cho mỗi ảnh, v3 cần nhiều phép tính hơn. Web và lệnh đánh giá dùng chung `inference.py`.
-
-CNN tinh chỉnh nhận ảnh xám 48 × 48. Mạng chuẩn hóa từng ảnh, sau đó dùng 9 lớp tích chập chia thành 4 khối với 24, 48, 96 và 160 kênh. Mỗi lớp tích chập đi kèm Batch Normalization và ReLU. Ba khối đầu có max pooling và Spatial Dropout. Khối cuối dùng Global Average Pooling, Dropout 25% và Softmax 7 lớp.
-
-Từ trọng số v2, mô hình học thêm 16 vòng với AdamW, batch 128, seed 2026. Tốc độ học giảm theo cosine từ 0,0012 xuống 0,000035. Hệ số weight decay là 0,025 và mức làm mềm nhãn là 0,04. Trong tập train, 30% lượt lấy mẫu chỉ dịch theo số nguyên pixel để giữ chi tiết. Các lượt còn lại có thể xoay đến 12°, dịch đến 3 pixel và đổi tỷ lệ từ 88% đến 112%. Mỗi ảnh có xác suất lật ngang 50% và xác suất che một hình vuông cạnh 6–12 pixel là 28%.
-
-![Quá trình tinh chỉnh](history.png)
-
-Chương trình so sánh 19 cấu hình trên 2.695 ảnh validation. Các vòng được xét gồm vòng có accuracy cao nhất, vòng có loss thấp nhất và vòng cuối, loại các vòng trùng nhau. Mỗi vòng có ba phương án dự đoán (riêng, kết hợp với v2, kết hợp với v2 và v1) và ba số lượt xem ảnh (2, 10, 14). Giữ các cấu hình có Macro F1 trên validation ít nhất bằng v2. Ưu tiên số ảnh đúng, sau đó đến log loss thấp hơn và cuối cùng là ít lượt tính hơn. Tập test chỉ dùng để đánh giá cấu hình đã chọn. Trên validation, cấu hình được chọn dự đoán đúng 1.775/2.695 ảnh (65,86%), so với 1.750/2.695 ảnh (64,94%) của v2.
-
-[Nhật ký 16 vòng](v3/train.csv) · [So sánh trên validation](v3/selection.json) · [Kiểm thử API](test-log.txt)
+So sánh 160 cấu hình kết hợp trên 2.695 ảnh validation. Chỉ xét cấu hình có nhiều ảnh đúng hơn v3 và Macro F1 ít nhất bằng v3. Trong nhóm cách điểm cao nhất tối đa 3 ảnh, chọn log loss thấp nhất. Cấu hình được chọn đúng 1.936/2.695 ảnh (71,84%) so với 1.775 ảnh của v3. Chương trình đánh giá trên test sau khi chốt cấu hình. Để tránh chạy lại nhánh v3, chương trình dùng các xác suất đã lưu của v3 sau khi đối chiếu mã SHA-256, tên ảnh và thứ tự nhãn.
 
 ### Dữ liệu và giới hạn
 
-Từ [FER2013 của msambare](https://www.kaggle.com/datasets/msambare/fer2013), chương trình giữ nguyên test và loại 1.767 ảnh trùng pixel khỏi train trước khi chia. Có 24.247 ảnh train, 2.695 validation và 7.178 test. Không có ảnh trùng pixel giữa các tập. Tập test chứa 7.092 ma trận pixel khác nhau. Giữ nguyên 86 bản lặp giúp so sánh cùng điều kiện với v1. Kiểm tra này không loại trừ ảnh gần giống hoặc cùng danh tính. Tập test này đã được dùng để báo cáo v1 và v2. Cần dữ liệu độc lập để xác nhận khả năng tổng quát hóa trên thiết bị mới.
+Từ [FER2013 của msambare](https://www.kaggle.com/datasets/msambare/fer2013), chương trình giữ nguyên test và loại 1.767 ảnh trùng pixel khỏi train trước khi chia. Có 24.247 ảnh train, 2.695 validation và 7.178 test. Không có ảnh trùng pixel giữa các tập. Tập test chứa 7.092 ma trận pixel khác nhau. Giữ nguyên 86 bản lặp giúp so sánh cùng điều kiện với v1. Kiểm tra này không loại trừ ảnh gần giống hoặc cùng danh tính. Tập test này đã được dùng để báo cáo các phiên bản trước. Cần dữ liệu độc lập để xác nhận khả năng tổng quát hóa trên thiết bị mới.
 
 
-## Kiểm tra bản đã tải
+Không có dữ liệu gốc của giai đoạn tiền huấn luyện bên ngoài để đối chiếu từng ảnh với FER2013. Kiểm tra trùng lặp ở trên chỉ áp dụng cho ba tập của dự án.
 
-Để chạy giao diện, chỉ cần làm theo phần đầu. Để đối chiếu dự đoán, đặt `fer2013.zip` từ Kaggle cạnh `prepare.py`, kích hoạt môi trường Python và chạy trong thư mục Ndm.
+### Nguồn trọng số
+
+Tải từ [HSE-asavchenko/face-emotion-recognition](https://github.com/HSE-asavchenko/face-emotion-recognition/tree/8de2d590c5d6174cd6c381848db64da54daff46f/models/affectnet_emotions/onnx) qua [get_encoders.py](get_encoders.py). Hai tệp `mbf_va_mtl.onnx` và `enet_b0_8_best_afew.onnx` được lưu cục bộ. Xem [HSEmotion](https://github.com/av-savchenko/hsemotion-onnx) và điều khoản của tác giả trước khi sử dụng lại. Ảnh của người dùng được xử lý trên máy cá nhân.
+
+## Kiểm tra kết quả và huấn luyện lại
+ 
+Để kiểm tra nhanh, chạy `python verify_results.py`. Lệnh dùng thư viện chuẩn Python để tính lại accuracy và Macro F1 từ từng dòng CSV, kiểm tra nhãn và đối chiếu ma trận nhầm lẫn. Lệnh này không tải dữ liệu và không chạy lại mô hình.
+
+Trên Python 3.12, cài thư viện từ `requirements.txt` rồi đặt `fer2013.zip` cạnh `prepare.py`. Có thể dùng [notebook Colab](FER2013.ipynb).
 
 ```bash
+python get_encoders.py
 python prepare.py
 python verify_v2.py
 python check.py
 ```
 
-Tên `verify_v2.py` được giữ để tương thích. Lệnh này đọc phiên bản đang có trong `metrics.json`, kiểm tra cách chia dữ liệu, chạy lại mô hình đã lưu trên validation và test, rồi so sánh từng ảnh với `predictions.csv`. Không huấn luyện lại. Trên phần cứng khác, chênh lệch số học nhỏ có thể ảnh hưởng các ảnh có hai điểm gần bằng nhau.
+Tên `verify_v2.py` được giữ để tương thích. Lệnh chạy lại tất cả các nhánh trên validation và test, đối chiếu dự đoán từng ảnh với tệp CSV. Khác biệt nhỏ do phần cứng có thể ảnh hưởng ảnh có hai điểm sát nhau.
 
-## Tự tinh chỉnh lại
-
-Sau khi chuẩn bị dữ liệu, chạy trong thư mục Ndm hoặc dùng [notebook Colab](FER2013.ipynb). Dùng thư mục kết quả mới để tránh ghi đè.
+Để học lại phần phân loại với các CNN cố định, dùng các thư mục kết quả mới.
 
 ```bash
-python get_baselines.py
-python train_v3.py --out run3
-python select_v3.py --out run3
-python evaluate_v3.py --out run3 --dest results-v3
+python train_v4.py --out run4
+python get_baselines.py --v3
+python evaluate_v4.py --out run4 --dest results-v4
 ```
 
-Lệnh đầu tải hai trọng số và dự đoán test v2 từ các commit cố định, sau đó kiểm tra SHA-256. Lệnh chọn mô hình chỉ đọc phần validation để xếp hạng. Nếu v2 vẫn đứng đầu, lệnh cuối dừng và giữ bản đã phát hành. Nếu có ứng viên mới, kết quả nằm trong `results-v3/`, tách biệt với các tệp của web. Khi triển khai, cần giữ cùng bộ trọng số, chỉ số, dự đoán và hai biểu đồ.
+Lệnh cuối dùng lại dự đoán của nhánh v3 từ commit cố định sau khi kiểm tra SHA-256, thứ tự ảnh và nhãn. Các nhánh mới chạy trên cả 7.178 ảnh test. Kết quả mới nằm trong `results-v4/`, các tệp phân loại trong `run4/`. Không ghi đè phiên bản đang chạy. Muốn huấn luyện riêng CNN phụ, chạy `python train_detail.py` rồi dùng `detail-run/detail.keras` trong thư mục cache mới với tùy chọn `--cache detail-run`.
 
-Các phiên huấn luyện có thể cho kết quả khác nhau. Môi trường đo dùng Linux, Python 3.12, TensorFlow CPU 2.22.1, Keras 3.16, OpenCV 4.12 và NumPy 2.3.5. Khi cài mới, requirements.txt giới hạn NumPy dưới 2.3 theo yêu cầu của OpenCV.
+## Phiên bản trước
 
-## Các phiên bản trước
+[Toàn bộ mã và hướng dẫn v3](https://github.com/vuvandat109/Ndm/tree/43457e05c3d0e601c0d2d5276856b9864d2208c9) · [Báo cáo v3](docs/Ket-qua-FER2013-v3.pdf) · [Hướng dẫn bảo vệ v2](docs/Bao-ve-v2.md)
 
-[Hướng dẫn và kết quả v2](https://github.com/vuvandat109/Ndm/tree/6434ae6694f6eb89cf69071124eb94a2b67a38ad) · [Hướng dẫn bảo vệ v2](docs/Bao-ve-v2.md) · [Bản v1](https://github.com/vuvandat109/Ndm/tree/06072b522746f43d5b4b22f2a704ccbba623b169)
-
-Báo cáo gốc và slide trong thư mục docs ghi lại thí nghiệm v1. Khi trích số liệu hiện tại, dùng báo cáo có hậu tố v3. Các chương trình train.py, evaluate.py và compare.py thuộc những lần chạy trước.
+Báo cáo và slide cũ ghi lại các lần huấn luyện trước. Số liệu v4 nằm trong bảng trên và các tệp kết quả ở đầu trang.
 
 ## Tham khảo
 

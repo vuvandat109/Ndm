@@ -1,4 +1,4 @@
-"""Download pinned v1 and v2 inputs only when re-training the v3 experiment."""
+"""Download pinned comparison files for the v3/v4 experiments."""
 
 from pathlib import Path
 import hashlib
@@ -26,7 +26,25 @@ FILES = {
 
 
 def main():
-    for filename, (ref, name, checksum) in FILES.items():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--v3", action="store_true", help="Only fetch the v3 reference for v4"
+    )
+    args = parser.parse_args()
+    files = (
+        {
+            "predictions-v3.csv": (
+                "43457e05c3d0e601c0d2d5276856b9864d2208c9",
+                "predictions.csv",
+                "ab5a90ed98c8d9c2883e94a7d79daaaf32cdb9a355d11a80ab604d0cd14dd462",
+            )
+        }
+        if args.v3
+        else FILES
+    )
+    for filename, (ref, name, checksum) in files.items():
         path = Path(filename)
         if path.exists():
             content = path.read_bytes()

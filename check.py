@@ -116,3 +116,42 @@ run(
     )
     < 1e-10,
 )
+if r["version"] == 4:
+    from app import predictor, root
+    from get_encoders import ensure
+    from compare import read
+    from sklearn.metrics import confusion_matrix, f1_score
+    import hashlib
+
+    cfg = r["best"]
+    keys, y, pred = read("predictions.csv")
+    run(
+        "Ma trận nhầm lẫn khớp toàn bộ ảnh test",
+        np.array_equal(confusion_matrix(y, pred), r["cm"]),
+    )
+    run(
+        "Macro F1 tính lại từ từng ảnh",
+        abs(f1_score(y, pred, average="macro") - r["report"]["macro avg"]["f1-score"])
+        < 1e-10,
+    )
+    run(
+        "Tất cả tệp ONNX đúng phiên bản",
+        all(ensure(name, False).is_file() for name in cfg["encoders"]),
+    )
+    ref = json.loads((root / "v4/selection.json").read_text())["best"]
+    run(
+        "Cấu hình triển khai khớp validation",
+        all(cfg[k] == value for k, value in ref.items()),
+    )
+    run(
+        "Trọng số v3 không đổi",
+        hashlib.sha256((root / "best.keras").read_bytes()).hexdigest()
+        == "aa4ea0299f29c5727456097900d201eb8165133ca88d20b0308dc3dfdae6c4bc",
+    )
+    batch = x[d["te"][::499], ..., None]
+    actual = predictor(batch)
+    expected = np.array([[float(row[n]) for n in names] for row in saved_rows[::499]])
+    run(
+        "Dự đoán theo lô khớp kết quả từng ảnh",
+        np.allclose(actual, expected, atol=2e-5),
+    )

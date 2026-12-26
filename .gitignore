@@ -13,3 +13,10 @@ cache/
 predictions-v*.csv
 metrics-v*.json
 *.log
+v4/*.onnx
+v4/*.npy
+!v4/linear*.npz
+!v4/mlp*.npz
+run4/
+results-v4/
+detail-run/

@@ -13,7 +13,7 @@ import numpy as np
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from tensorflow import keras
 from audit_split import audit
-from inference import probabilities
+from fusion import Predictor
 from prepare import names
 
 
@@ -29,6 +29,7 @@ def verify():
     require(summary["classes"] == names, "Class order changed")
     model = keras.models.load_model("best.keras", compile=False)
     require(model.count_params() == selected["params"], "Wrong model size")
+    predictor = Predictor(model, selected)
     with np.load("data.npz") as data:
         x, y, paths = data["x"], data["y"], data["paths"]
         val, test = data["va"], data["te"]
@@ -49,7 +50,7 @@ def verify():
         parts = []
         for start in range(0, len(ids), 32):
             batch = x[ids[start : start + 32]]
-            parts.append(probabilities(model, batch, selected["tta"]))
+            parts.append(predictor(batch))
             if start % 1024 == 0:
                 print(f"{label}: {start + len(batch)}/{len(ids)}", flush=True)
         scores = np.concatenate(parts)
