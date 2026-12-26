@@ -11,9 +11,13 @@ PASS Thứ tự nhãn
 PASS Điểm web khớp dự đoán offline
 PASS Một mặt mẫu
 PASS Hai mặt mẫu ghép
-30 requests, server median / p95 ms: [49.15  58.275]
+30 requests, server median / p95 ms: [125.3   393.535]
 PASS TTA giữ nguyên kích thước
 PASS Số góc nhìn TTA
 PASS Đường dẫn và nhãn test
 PASS Kết quả tổng hợp
 PASS API khớp mẫu thuộc cả 7 lớp
+PASS Đúng số lượt suy diễn theo cấu hình
+PASS Biểu đồ quá trình học
+PASS Accuracy khớp số dự đoán đúng
+PASS Macro F1 khớp trung bình bảy lớp

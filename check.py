@@ -1,4 +1,4 @@
-"""Run from project directory after prepare.py and evaluate_v2.py."""
+"""Run from project directory after prepare.py with the matching model and metrics."""
 
 import json, cv2, numpy as np, time
 from fastapi.testclient import TestClient
@@ -69,11 +69,12 @@ from inference import views
 sample = x[:3, ..., None]
 run(
     "TTA giữ nguyên kích thước",
-    all(v.shape == sample.shape for v in views(sample, "shift")),
+    all(v.shape == sample.shape for v in views(sample, "scale")),
 )
 run(
     "Số góc nhìn TTA",
-    [len(list(views(sample, m))) for m in ["plain", "flip", "shift"]] == [1, 2, 10],
+    [len(list(views(sample, m))) for m in ["plain", "flip", "shift", "scale"]]
+    == [1, 2, 10, 14],
 )
 with open("predictions.csv") as f:
     saved_rows = list(csv.DictReader(f))
@@ -96,4 +97,22 @@ run(
             for j in [int(np.flatnonzero(d["y"][d["te"]] == k)[0]) for k in range(7)]
         ]
     ),
+)
+
+run(
+    "Đúng số lượt suy diễn theo cấu hình",
+    len(list(views(sample, r["best"]["tta"]))) == r["best"]["views"],
+)
+run("Biểu đồ quá trình học", c.get("/chart/history").status_code == 200)
+run(
+    "Accuracy khớp số dự đoán đúng",
+    abs(r["report"]["accuracy"] - r["correct"] / r["total"]) < 1e-10,
+)
+run(
+    "Macro F1 khớp trung bình bảy lớp",
+    abs(
+        r["report"]["macro avg"]["f1-score"]
+        - np.mean([r["report"][name]["f1-score"] for name in names])
+    )
+    < 1e-10,
 )

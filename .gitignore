@@ -7,3 +7,9 @@ __pycache__/
 v2/*.keras
 exp*.keras
 fine/*.keras
+base_v*.keras
+v3/*.keras
+cache/
+predictions-v*.csv
+metrics-v*.json
+*.log
